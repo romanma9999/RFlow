@@ -6,6 +6,33 @@ argument-hint: "[menu | show | doctor | configuration request]"
 
 # rinitrepo
 
+## Windows Copilot plugin
+
+When invoked through the Windows plugin, check the per-user runtime **before**
+loading the settings menu or running setup. Keep the working directory at the
+intended project root. Resolve the helper from the plugin that provided this skill.
+Local and personal skill installations keep their existing interpreter selection.
+
+1. Run `py -3 -I -B "<plugin>/.agents/scripts/bootstrap_runtime.py"` with the
+   absolute installed path. If the launcher is absent, use a trusted Python
+   3.11+ executable with the same arguments after `-3`. If unavailable, explain
+   the prerequisite and stop setup. Never install Python or Git yourself.
+2. For `ready`, use the returned absolute `python` with `-E -s -B` for installed
+   helpers, including the menu and follow-up configuration. No activation is
+   needed. Keep explicit worker interpreter overrides intact.
+3. For `create` or `update` during setup, explain that RFlow needs to download
+   or update its tools once for this Windows user, shared across projects.
+   Show the destination and offer the package list. Ask for approval before
+   continuing. Only after approval rerun the same helper with `--apply`.
+   Require `ready` before continuing with the original request. If declined or
+   blocked, stop setup, explain the next step and offer prompt drafting.
+4. For inspection, validation, doctor, previews and other read-only requests,
+   never request installation or use `--apply`. If needed, use an already
+   trusted compatible interpreter or explain how to start setup with `rinitrepo`.
+   Never install from project requirements or change a project's interpreter.
+
+## Start the requested workflow
+
 For a bare invocation or exact `menu` request use the interactive settings
 browser in `_rflow_shared/settings_menu.md`. Prefer the host's native picker
 when available. Keep direct requests and read-only operations separate.

@@ -247,7 +247,7 @@ figure details{padding:7px 15px;font-size:13px;color:var(--muted)}
 </div></div></header>
 <div class="shell">
 <div id="shade"></div>
-<nav id="sidebar" aria-label="Documentation"><details open><summary>Getting started</summary><a href="#home">Overview</a><a href="#getting-started/installation">Installation</a><a href="#getting-started/quickstart">Quickstart</a><a href="#getting-started/first-project">First project</a></details><details open><summary>Guides</summary><a href="#guides/task-definition">Task definition</a><a href="#guides/planning">Planning</a><a href="#guides/execution">Execution</a><a href="#guides/verification">Verification</a><a href="#guides/recovery">Recovery</a><a href="#guides/project-initialization">Project initialization</a><a href="#guides/specification-management">Specifications</a><a href="#library">Engineering library</a></details><details open><summary>Reference</summary><a href="#reference/skills">Skills</a><a href="#reference/flags">Flags</a><a href="#reference/settings">Settings</a><a href="#reference/models">Models</a><a href="#reference/artifacts">Artifacts</a><a href="#reference/terminology">Terminology</a></details><details open><summary>Configuration</summary><a href="#configuration/overview">Overview</a><a href="#configuration/interactive-menus">Keyboard menus</a><a href="#configuration/environments">Environments</a><a href="#configuration/preferences">Preferences</a><a href="#configuration/catalog">Profiles &amp; automation</a><a href="#configuration/examples/README">Example files</a><a href="#configuration/runtime">Host capabilities</a><a href="#configuration/compatibility">Compatibility</a></details><details open><summary>Integrations</summary><a href="#integrations/codex">Codex</a><a href="#integrations/copilot">GitHub Copilot</a><a href="#integrations/speckit">Spec Kit</a></details><details open><summary>Architecture</summary><a href="#architecture/overview">Overview</a><a href="#architecture/workflows">Workflows</a><a href="#architecture/agents">Agent roles</a><a href="#architecture/execution">Execution routing</a><a href="#architecture/state-and-recovery">State &amp; recovery</a><a href="#architecture/maintenance">Maintenance</a><a href="#architecture/decisions/0001-documentation">Design decisions</a></details><details open><summary>Resources</summary><a href="#troubleshooting">Troubleshooting</a><a href="#verification">Test history</a><a href="#changelog">Changelog</a><a href="#README">Documentation index</a><a href="#repository">Repository overview</a><a href="#contracts">Contract directory</a></details></nav>
+<nav id="sidebar" aria-label="Documentation"><details open><summary>Getting started</summary><a href="#home">Overview</a><a href="#getting-started/installation">Installation</a><a href="#getting-started/existing-project">Existing project</a><a href="#getting-started/quickstart">Quickstart</a><a href="#getting-started/first-project">First project</a></details><details open><summary>Guides</summary><a href="#guides/task-definition">Task definition</a><a href="#guides/planning">Planning</a><a href="#guides/execution">Execution</a><a href="#guides/verification">Verification</a><a href="#guides/recovery">Recovery</a><a href="#guides/project-initialization">Project initialization</a><a href="#guides/specification-management">Specifications</a><a href="#library">Engineering library</a></details><details open><summary>Reference</summary><a href="#reference/skills">Skills</a><a href="#reference/flags">Flags</a><a href="#reference/settings">Settings</a><a href="#reference/models">Models</a><a href="#reference/artifacts">Artifacts</a><a href="#reference/terminology">Terminology</a></details><details open><summary>Configuration</summary><a href="#configuration/overview">Overview</a><a href="#configuration/interactive-menus">Keyboard menus</a><a href="#configuration/environments">Environments</a><a href="#configuration/preferences">Preferences</a><a href="#configuration/catalog">Profiles &amp; automation</a><a href="#configuration/examples/README">Example files</a><a href="#configuration/runtime">Host capabilities</a><a href="#configuration/compatibility">Compatibility</a></details><details open><summary>Integrations</summary><a href="#integrations/codex">Codex</a><a href="#integrations/copilot">GitHub Copilot</a><a href="#integrations/speckit">Spec Kit</a></details><details open><summary>Architecture</summary><a href="#architecture/overview">Overview</a><a href="#architecture/workflows">Workflows</a><a href="#architecture/agents">Agent roles</a><a href="#architecture/execution">Execution routing</a><a href="#architecture/state-and-recovery">State &amp; recovery</a><a href="#architecture/maintenance">Maintenance</a><a href="#architecture/decisions/0001-documentation">Design decisions</a></details><details open><summary>Resources</summary><a href="#troubleshooting">Troubleshooting</a><a href="#verification">Test history</a><a href="#changelog">Changelog</a><a href="#README">Documentation index</a><a href="#repository">Repository overview</a><a href="#contracts">Contract directory</a></details></nav>
 <main id="main" tabindex="-1">
 <noscript>Continuous reading mode. Enable JavaScript for search, filters and diagram zoom.</noscript>
 <div id="crumb"></div>
@@ -331,21 +331,13 @@ version. If the app rejects the source or loads the default branch, use the
 <a href="#getting-started/installation~personal-installation-for-github-copilot">personal installer</a> from <code>release</code>
 instead. Use only one discovery method per client.</p>
 <h3 id="getting-started/installation~verify-and-set-up-tools">Verify and set up tools</h3>
-<p>Open a project other than RFlow in a fresh session. Select <code>rcreate</code> from the
-skill picker and try the <a href="#getting-started/quickstart">first task</a>. Drafting prompts works
-without Python. Installing the plugin does not install Git, Python or packages.</p>
-<p>For setup and execution use Git and a trusted Python 3.11+ interpreter with
-the bundled <code>requirements.txt</code>. To create an isolated environment once on
-Windows, ask Copilot for the absolute path of the installed RFlow <code>plugin.json</code>.
-Review the requirements beside it. In PowerShell, substitute that folder below.</p>
-<div class="sample"><div class="bar">POWERSHELL<button data-copy>Copy</button></div><pre tabindex="0"><code>$plugin = &#x27;C:\path\to\installed\rflow&#x27;
-$venv = Join-Path $env:LOCALAPPDATA &#x27;RFlow\venv&#x27;
-py -3 -m venv $venv
-&amp; &quot;$venv\Scripts\python.exe&quot; -m pip install -r &quot;$plugin\requirements.txt&quot;</code></pre></div><p>The plugin instructions tell Copilot where to find this interpreter. Keep
-your working directory at the project root. Run <code>rinitrepo</code> there to select
-<code>vscode-copilot</code> or <code>copilot-desktop</code>, then use <code>rinitrepo doctor</code>. Each checkout
-has one active selection. Use <code>rconfigrepo</code> to change it. A project with
-<code>paths.prompts</code> set to <code>briefs</code> saves finalized prompts under its own <code>briefs/</code>.
+<p><a href="#getting-started/existing-project">Start using RFlow in an existing project</a>.
+Open the project root and invoke <code>rinitrepo</code> in Copilot Chat. The Windows plugin
+checks for Git and Python 3.11+ and asks before installing or updating RFlow's
+tools in <code>%LOCALAPPDATA%\RFlow\venv</code>. Both clients reuse this environment.
+No manual activation is needed. Prompt drafting works without Python.</p>
+<p>Run <code>rinitrepo doctor</code> to check the result. Each checkout has one active
+selection. Use <code>rconfigrepo</code> to change it.
 Optional native Spec Kit tooling still requires <a href="#integrations/speckit">separate setup</a>.
 Running benchmark cases against Git revisions requires an RFlow Git checkout.</p>
 <h3 id="getting-started/installation~switch-update-or-remove">Switch, update or remove</h3>
@@ -358,7 +350,8 @@ duplicate plugin where the client allows it.</li>
 <li>If you added a development branch, uninstall its plugin and remove its
 marketplace before adding <code>romanma9999/RFlow#release</code>.</li>
 <li>Refresh the marketplace and use the client's plugin update control when
-available. Recheck dependencies after upgrades. Run <code>rinitrepo doctor</code> in
+available. Run <code>rinitrepo</code> after upgrading to check for tool updates.
+Run <code>rinitrepo doctor</code> in
 each configured project and reconcile stale profiles with <code>rinitrepo update</code>.</li>
 <li>Disable or uninstall <strong>rflow</strong> in the client. Removing the plugin leaves
 project files, the separate Python environment and any backup intact.
@@ -446,6 +439,30 @@ and create an initial project commit before Git-based execution. Review
 configuration files and project commands before trusting them.</p>
 <p>The menu previews changes before applying them. Ordinary setup creates no specification tree.</p>
 <p>Verify the return from each step. A successful configuration check can still report unavailable or unknown host capabilities. Run <code>rinitrepo doctor</code> before requesting parallel work. See <a href="#troubleshooting">setup problems</a>.</p>
+</article>
+<article id="getting-started/existing-project" hidden><h1 id="getting-started/existing-project~start-using-rflow-in-an-existing-project">Start using RFlow in an existing project</h1>
+<h2 id="getting-started/existing-project~1-open-your-project">1. Open your project</h2>
+<p>Open the project folder in VS Code and start a new Copilot Chat in Agent mode.
+Choose <strong>rinitrepo</strong> from the skill picker or send this message in chat.</p>
+<div class="sample"><div class="bar">Prompt<button data-copy>Copy</button></div><pre tabindex="0"><code><b>rinitrepo</b></code></pre></div><h2 id="getting-started/existing-project~2-approve-first-time-setup">2. Approve first-time setup</h2>
+<p>The first time you run <code>rinitrepo</code> on Windows, RFlow checks for Git and
+Python 3.11 or later. If either is missing, install it and try again.</p>
+<p>Copilot asks before downloading any tools RFlow needs. Approve to continue.
+These tools are shared across your projects for your Windows account.
+Your project's own tools stay unchanged. If you decline, you can still draft
+prompts and return to setup later.</p>
+<h2 id="getting-started/existing-project~3-choose-your-settings">3. Choose your settings</h2>
+<p>Select <strong>VS Code + GitHub Copilot</strong> and <strong>inherit</strong> to use your current model.
+In the GitHub Copilot app, choose <strong>GitHub Copilot Desktop</strong> instead.
+Keep existing settings unless you want to change them. Review the proposed
+project changes and confirm when ready.</p>
+<p>Each project keeps its own settings, saved prompts and specifications.</p>
+<h2 id="getting-started/existing-project~4-try-a-skill">4. Try a skill</h2>
+<p>Send these messages separately. The first checks setup. The second drafts
+a task for you to review without changing your code.</p>
+<div class="sample"><div class="bar">Prompt<button data-copy>Copy</button></div><pre tabindex="0"><code><b>rinitrepo</b> doctor</code></pre></div><div class="sample"><div class="bar">Prompt<button data-copy>Copy</button></div><pre tabindex="0"><code><b>rcreate</b> Improve the getting started section of the README.</code></pre></div><p><strong>Next project?</strong> Run <code>rinitrepo</code> there. RFlow reuses your tools and asks again
+only if they need changes. Use <code>rconfigrepo</code> to adjust preferences later.</p>
+<p><a href="#getting-started/quickstart">Try the full prompt workflow</a> · <a href="#troubleshooting">Troubleshooting</a></p>
 </article>
 <article id="getting-started/quickstart" hidden><h1 id="getting-started/quickstart~try-a-task-without-editing-files">Try a task without editing files</h1>
 <p><a href="#README">Documentation</a> · <a href="#getting-started/installation">Install the tools</a></p>
@@ -3092,6 +3109,7 @@ worktrees. Do not copy private configuration to reviewers.</p>
 <article id="integrations/copilot" hidden><h1 id="integrations/copilot~github-copilot">GitHub Copilot</h1>
 <p><a href="#README">Documentation</a> · <a href="#reference/models">Environment choices</a> · <a href="#configuration/catalog">Profile automation</a></p>
 <p>Use <strong>GitHub Copilot Desktop</strong> for the Windows desktop client and <strong>VS Code + GitHub Copilot</strong> for the editor. Each has its own allowed profiles. Select the relevant environment in <code>rinitrepo</code>. Keep secrets in the client.</p>
+<p><a href="#getting-started/existing-project">Set up an existing project after installing the plugin</a>.</p>
 <h2 id="integrations/copilot~verify-the-selection">Verify the selection</h2>
 <ul>
 <li>In VS Code, use <strong>Chat → Manage Language Models</strong> to confirm provider IDs and tool support. For compact profiles, supply the exact provider IDs for each requested alias.</li>
@@ -4120,6 +4138,11 @@ python<span class="hl-w"> </span>tools/manual/test_browser.py</code></pre></div>
 <td>Follow the <a href="#getting-started/installation~windows-copilot-plugin">Windows plugin guide</a> for installation alternatives.</td>
 </tr>
 <tr>
+<td>First-time setup stops</td>
+<td>Check for Git, Python 3.11+, internet access and permission to download tools.</td>
+<td>Resolve the reported issue, reopen Copilot and retry <code>rinitrepo</code>. For an unexpected existing environment, review the reported folder before changing it.</td>
+</tr>
+<tr>
 <td>A skill appears twice</td>
 <td>Check for a plugin, personal entries and a repository copy.</td>
 <td>Keep one source enabled. <a href="#getting-started/installation~switch-update-or-remove">Back up old entries</a> before switching.</td>
@@ -4355,6 +4378,11 @@ roots or execution settings. Setup does not relocate existing records. See
 legacy defaults and the smaller feature set enabled by new installations.</p>
 </article>
 <article id="changelog" hidden><h1 id="changelog~rflow-changes">RFlow changes</h1>
+<h2 id="changelog~rflow-plugin-110">RFlow plugin 1.1.0</h2>
+<ul>
+<li>Run <code>rinitrepo</code> to set up RFlow tools once per Windows user. Copilot asks before installing or updating them and reuses them across projects.</li>
+<li>Added a <a href="#getting-started/existing-project">quick setup guide for existing projects</a>.</li>
+</ul>
 <h2 id="changelog~rflow-plugin-100">RFlow plugin 1.0.0</h2>
 <ul>
 <li>Added the <a href="#getting-started/installation~windows-copilot-plugin">Windows Copilot plugin</a> with all 22 skills in one GitHub-hosted marketplace.</li>
@@ -4382,6 +4410,7 @@ legacy defaults and the smaller feature set enabled by new installations.</p>
 <article id="README" hidden><h1 id="README~rflow-documentation">RFlow documentation</h1>
 <p><a href="#getting-started/quickstart">First task</a> · <a href="#getting-started/installation">Installation</a> · <a href="#troubleshooting">Fix a problem</a> · <a href="#repository">Back to the repository</a></p>
 <p><strong>Read offline</strong> · Open <code>RFlow-Documentation.html</code> from the repository root. You can move this single file anywhere. Press Ctrl+K or Cmd+K to search, expand flowcharts for detail, and use the printer icon to save a page as PDF.</p>
+<p><strong>Already installed?</strong> <a href="#getting-started/existing-project">Start using RFlow in an existing project</a>.</p>
 <p><strong>Windows</strong> · <a href="#getting-started/installation~windows-copilot-plugin">Install the RFlow plugin for VS Code and the GitHub Copilot app</a>.</p>
 <p><strong>New here?</strong> Start with a <a href="#getting-started/quickstart">read-only walkthrough</a>. For a team adopting RFlow, follow <a href="#getting-started/first-project">your first project</a>.</p>
 <h2 id="README~work-on-a-project">Work on a project</h2>
@@ -4520,6 +4549,7 @@ legacy defaults and the smaller feature set enabled by new installations.</p>
 <h2 id="repository~install">Install</h2>
 <p><strong>Windows · VS Code and GitHub Copilot app</strong> — Add the marketplace source
 <code>romanma9999/RFlow#release</code> and install <strong>rflow</strong>.
+Already installed? <a href="#getting-started/existing-project">Set up an existing project in Copilot Chat</a>.
 The <a href="#getting-started/installation~windows-copilot-plugin">Windows plugin guide</a>
 covers both clients, Python setup and an alternative for clients that cannot select a branch.
 All 22 skills use the active project's settings, saved prompts, specs and run data.</p>
@@ -5834,6 +5864,31 @@ Never return an executable Prompt. Suggest <code>rclarify</code> for gaps, optio
 <code>rrefine</code> for review, then <code>rfinalize --spec</code> for exact owner review.</p>
 </article>
 <article id="appendix/.agents/skills/rinitrepo/SKILL.md" hidden><h1 id="appendix/.agents/skills/rinitrepo/SKILL.md~rinitrepo">rinitrepo</h1>
+<h2 id="appendix/.agents/skills/rinitrepo/SKILL.md~windows-copilot-plugin">Windows Copilot plugin</h2>
+<p>When invoked through the Windows plugin, check the per-user runtime <strong>before</strong>
+loading the settings menu or running setup. Keep the working directory at the
+intended project root. Resolve the helper from the plugin that provided this skill.
+Local and personal skill installations keep their existing interpreter selection.</p>
+<ol>
+<li>Run <code>py -3 -I -B &quot;&lt;plugin&gt;/.agents/scripts/bootstrap_runtime.py&quot;</code> with the
+absolute installed path. If the launcher is absent, use a trusted Python
+3.11+ executable with the same arguments after <code>-3</code>. If unavailable, explain
+the prerequisite and stop setup. Never install Python or Git yourself.</li>
+<li>For <code>ready</code>, use the returned absolute <code>python</code> with <code>-E -s -B</code> for installed
+helpers, including the menu and follow-up configuration. No activation is
+needed. Keep explicit worker interpreter overrides intact.</li>
+<li>For <code>create</code> or <code>update</code> during setup, explain that RFlow needs to download
+or update its tools once for this Windows user, shared across projects.
+Show the destination and offer the package list. Ask for approval before
+continuing. Only after approval rerun the same helper with <code>--apply</code>.
+Require <code>ready</code> before continuing with the original request. If declined or
+blocked, stop setup, explain the next step and offer prompt drafting.</li>
+<li>For inspection, validation, doctor, previews and other read-only requests,
+never request installation or use <code>--apply</code>. If needed, use an already
+trusted compatible interpreter or explain how to start setup with <code>rinitrepo</code>.
+Never install from project requirements or change a project's interpreter.</li>
+</ol>
+<h2 id="appendix/.agents/skills/rinitrepo/SKILL.md~start-the-requested-workflow">Start the requested workflow</h2>
 <p>For a bare invocation or exact <code>menu</code> request use the interactive settings
 browser in <code>_rflow_shared/settings_menu.md</code>. Prefer the host's native picker
 when available. Keep direct requests and read-only operations separate.</p>

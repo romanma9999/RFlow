@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2027-01-01T18:57:42+00:00",
+  "generated_at_utc": "2027-01-01T19:44:28+00:00",
   "skill_count": 22,
   "skills": [
     {
@@ -111,8 +111,8 @@
       "description": "Inspect, initialize or validate RFlow settings, host integrations and optional Spec Kit feature discovery.",
       "name": "rinitrepo",
       "path": ".agents/skills/rinitrepo/SKILL.md",
-      "sha256": "85030c8a9ec4b833bd276eb7a799662ba4fceecf955b4173b17d39890e2b65ec",
-      "size_bytes": 4606
+      "sha256": "64525610bc7a4b6409dd15fcea4d685ad36d5f6b6223c887f1f881f6c0629f60",
+      "size_bytes": 6286
     },
     {
       "argument_hint": "[--dry-run|--no-dry-run] [--exec|--no-exec] [--route <route>] [--assurance <level>] [--model <worker-alias>] [--effort <effort>] [--fix-cycles <N|auto>] [--max-concurrency <N>] [--plan-group <subpath>] [--plan-prefix <slug>] [notes]",

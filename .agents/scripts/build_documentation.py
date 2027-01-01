@@ -24,6 +24,7 @@ TARGET = ROOT / "RFlow-Documentation.html"
 NAV = {
     "Getting started": {
         "home": "Overview", "getting-started/installation": "Installation",
+        "getting-started/existing-project": "Existing project",
         "getting-started/quickstart": "Quickstart", "getting-started/first-project": "First project",
     },
     "Guides": {

@@ -66,6 +66,7 @@ rcreate Address R1 and R3 from this review.
 
 **Windows · VS Code and GitHub Copilot app** — Add the marketplace source
 `romanma9999/RFlow#release` and install **rflow**.
+Already installed? [Set up an existing project in Copilot Chat](docs/getting-started/existing-project.md).
 The [Windows plugin guide](docs/getting-started/installation.md#windows-copilot-plugin)
 covers both clients, Python setup and an alternative for clients that cannot select a branch.
 All 22 skills use the active project's settings, saved prompts, specs and run data.

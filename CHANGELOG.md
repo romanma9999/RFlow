@@ -1,5 +1,10 @@
 # RFlow changes
 
+## RFlow plugin 1.1.0
+
+- Run `rinitrepo` to set up RFlow tools once per Windows user. Copilot asks before installing or updating them and reuses them across projects.
+- Added a [quick setup guide for existing projects](docs/getting-started/existing-project.md).
+
 ## RFlow plugin 1.0.0
 
 - Added the [Windows Copilot plugin](docs/getting-started/installation.md#windows-copilot-plugin) with all 22 skills in one GitHub-hosted marketplace.

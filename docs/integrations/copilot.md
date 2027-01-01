@@ -4,6 +4,8 @@
 
 Use **GitHub Copilot Desktop** for the Windows desktop client and **VS Code + GitHub Copilot** for the editor. Each has its own allowed profiles. Select the relevant environment in `rinitrepo`. Keep secrets in the client.
 
+[Set up an existing project after installing the plugin](../getting-started/existing-project.md).
+
 ## Verify the selection
 
 - In VS Code, use **Chat → Manage Language Models** to confirm provider IDs and tool support. For compact profiles, supply the exact provider IDs for each requested alias.

@@ -53,27 +53,14 @@ instead. Use only one discovery method per client.
 
 ### Verify and set up tools
 
-Open a project other than RFlow in a fresh session. Select `rcreate` from the
-skill picker and try the [first task](quickstart.md). Drafting prompts works
-without Python. Installing the plugin does not install Git, Python or packages.
+[Start using RFlow in an existing project](existing-project.md).
+Open the project root and invoke `rinitrepo` in Copilot Chat. The Windows plugin
+checks for Git and Python 3.11+ and asks before installing or updating RFlow's
+tools in `%LOCALAPPDATA%\RFlow\venv`. Both clients reuse this environment.
+No manual activation is needed. Prompt drafting works without Python.
 
-For setup and execution use Git and a trusted Python 3.11+ interpreter with
-the bundled `requirements.txt`. To create an isolated environment once on
-Windows, ask Copilot for the absolute path of the installed RFlow `plugin.json`.
-Review the requirements beside it. In PowerShell, substitute that folder below.
-
-```powershell
-$plugin = 'C:\path\to\installed\rflow'
-$venv = Join-Path $env:LOCALAPPDATA 'RFlow\venv'
-py -3 -m venv $venv
-& "$venv\Scripts\python.exe" -m pip install -r "$plugin\requirements.txt"
-```
-
-The plugin instructions tell Copilot where to find this interpreter. Keep
-your working directory at the project root. Run `rinitrepo` there to select
-`vscode-copilot` or `copilot-desktop`, then use `rinitrepo doctor`. Each checkout
-has one active selection. Use `rconfigrepo` to change it. A project with
-`paths.prompts` set to `briefs` saves finalized prompts under its own `briefs/`.
+Run `rinitrepo doctor` to check the result. Each checkout has one active
+selection. Use `rconfigrepo` to change it.
 Optional native Spec Kit tooling still requires [separate setup](../integrations/speckit.md).
 Running benchmark cases against Git revisions requires an RFlow Git checkout.
 
@@ -87,7 +74,8 @@ Running benchmark cases against Git revisions requires an RFlow Git checkout.
 - If you added a development branch, uninstall its plugin and remove its
   marketplace before adding `romanma9999/RFlow#release`.
 - Refresh the marketplace and use the client's plugin update control when
-  available. Recheck dependencies after upgrades. Run `rinitrepo doctor` in
+  available. Run `rinitrepo` after upgrading to check for tool updates.
+  Run `rinitrepo doctor` in
   each configured project and reconcile stale profiles with `rinitrepo update`.
 - Disable or uninstall **rflow** in the client. Removing the plugin leaves
   project files, the separate Python environment and any backup intact.
