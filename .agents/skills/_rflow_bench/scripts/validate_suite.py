@@ -10,7 +10,7 @@ from pathlib import Path
 
 from jsonschema.validators import validator_for
 
-from benchlib import BENCH_ROOT, REPO_ROOT, BenchError, load_json, path_digest, safe_join, schema_errors
+from benchlib import BENCH_ROOT, INSTALL_ROOT, BenchError, load_json, path_digest, safe_join, schema_errors
 
 
 def _oracle_behavior_ids(path: Path) -> list[str]:
@@ -111,10 +111,10 @@ def validate_case(case_path: Path) -> list[str]:
         fixture = safe_join(BENCH_ROOT, case["routing_fixture"]["path"])
         # The pinned fixture is checksum-checked above. Project its recommendation
         # through the installed host policy without rewriting benchmark authority.
-        sys.path.insert(0, str(REPO_ROOT / ".agents/skills/rplan/scripts"))
+        sys.path.insert(0, str(INSTALL_ROOT / ".agents/skills/rplan/scripts"))
         from rflow_config import concurrency_limit
         from rflow_project import CONFIG, PATHS
-        from routing_validator import RoutingError, decide_route, planner_settings
+        from routing_validator import RoutingError, fixture_route, planner_settings
         assessment = load_json(fixture)
         recommendation = assessment["recommendation"]
         recommendation.update(planner_settings(recommendation["task_complexity"]))
@@ -125,7 +125,7 @@ def validate_case(case_path: Path) -> list[str]:
             parts[2] = str(concurrency_limit(int(parts[2]), CONFIG["execution"]["max_concurrency"]))
         recommendation["execution"] = " ".join(parts)
         try:
-            actual, _ = decide_route(assessment)
+            actual = fixture_route(assessment, INSTALL_ROOT)
             if actual != case["expected_route"]:
                 errors.append(f"{case_path}: unexpected routing fixture result {actual}")
         except RoutingError as exc:
@@ -137,7 +137,7 @@ def validate_case(case_path: Path) -> list[str]:
 
 def validate_suite() -> list[str]:
     errors: list[str] = []
-    wrapper = REPO_ROOT / ".agents/skills/rbench/SKILL.md"
+    wrapper = INSTALL_ROOT / ".agents/skills/rbench/SKILL.md"
     if not wrapper.is_file():
         errors.append("discoverable rbench wrapper is missing")
     suite = load_json(BENCH_ROOT / "suite.json")

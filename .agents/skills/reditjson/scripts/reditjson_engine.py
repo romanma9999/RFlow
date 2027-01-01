@@ -18,7 +18,7 @@ SHARED_SCRIPTS = SCRIPT_DIR.parents[1] / "_rflow_shared" / "scripts"
 if str(SHARED_SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SHARED_SCRIPTS))
 
-from rflow_project import PATHS
+from rflow_project import project_config
 from execution_runtime import (  # noqa: E402
     DEFAULT_SCHEMA_STORE,
     ExecutionValidationError,
@@ -32,7 +32,7 @@ from execution_runtime import (  # noqa: E402
 )
 
 
-REGISTRY_PATH = ".agents/skills/reditjson/rflow_json_registry.json"
+REGISTRY_PATH = SCRIPT_DIR.parent / "rflow_json_registry.json"
 ENGINE_INSTANCE_ID = uuid.uuid4().hex
 
 
@@ -109,8 +109,8 @@ def resolve_inside_repo(repo_root: Path, raw: str, *, allow_missing_file: bool =
     return RepoPath(resolved, relative)
 
 
-def _load_registry(repo_root: Path) -> dict[str, Any]:
-    registry = read_json(repo_root / REGISTRY_PATH)
+def _load_registry() -> dict[str, Any]:
+    registry = read_json(REGISTRY_PATH)
     entries = registry.get("entries")
     if registry.get("kind") != "rflow_json_registry" or not isinstance(entries, list):
         raise ReditjsonError("JSON registry is malformed", code="registry")
@@ -118,10 +118,10 @@ def _load_registry(repo_root: Path) -> dict[str, Any]:
 
 
 def classify_path(repo_root: Path, relative: str) -> Classification:
-    prefix = PATHS["prompts"] + "/"
+    prefix = project_config(repo_root)["paths"]["prompts"] + "/"
     if relative.startswith(prefix):
         relative = "prompts/" + relative[len(prefix):]
-    registry = _load_registry(repo_root)
+    registry = _load_registry()
     entries = sorted(registry["entries"], key=lambda item: int(item.get("priority", 100)))
     for entry in entries:
         pattern = entry.get("file_pattern")
@@ -388,7 +388,7 @@ def run_operation(args: argparse.Namespace) -> dict[str, Any]:
 
 
 def _add_common(parser: argparse.ArgumentParser, *, pointer: bool = False) -> None:
-    parser.add_argument("--repo-root", default=os.getcwd())
+    parser.add_argument("--repo-root")
     parser.add_argument("--file", required=True)
     parser.add_argument("--json", action="store_true", dest="json_output")
     parser.add_argument("--dry-run", action="store_true")
@@ -427,9 +427,13 @@ def build_parser(*, include_batch: bool = True) -> argparse.ArgumentParser:
     return parser
 
 
-def execute(argv: Sequence[str]) -> OperationResult:
+def execute(argv: Sequence[str], *, batch_root: Path | None = None) -> OperationResult:
     try:
         args = build_parser(include_batch=False).parse_args(list(argv))
+        if batch_root is not None:
+            if args.repo_root is not None and Path(args.repo_root).resolve() != batch_root:
+                raise ReditjsonError("Batch operations must use the batch repository", code="repo_root")
+            args.repo_root = batch_root
         return OperationResult(0, run_operation(args))
     except (ReditjsonError, ExecutionValidationError, SystemExit) as exc:
         if isinstance(exc, SystemExit):
@@ -467,9 +471,7 @@ def execute_batch(operations: Any, *, repo_root: str | Path, fail_fast: bool = T
     results: list[dict[str, Any]] = []
     returncode = 0
     for request_id, arguments in specs:
-        if "--repo-root" not in arguments:
-            arguments.extend(["--repo-root", str(root)])
-        operation = execute(arguments)
+        operation = execute(arguments, batch_root=root)
         results.append(operation.as_dict(request_id))
         if operation.returncode and returncode == 0:
             returncode = operation.returncode

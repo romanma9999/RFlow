@@ -1,7 +1,7 @@
 """Resolve one checkout selection. Only list and the wizard enumerate extensions."""
 from functools import cache
 
-from rflow_config import EFFORTS, LEVELS, ROOT, contained, read_mapping, validate
+from rflow_config import EFFORTS, LEVELS, INSTALL_ROOT, contained, read_mapping, validate
 
 RENAMED = {"codex-openai": "codex", "vscode-codex-openai": "vscode-codex",
            "vscode-copilot-openweight": "vscode-copilot"}
@@ -9,8 +9,8 @@ RENAMED = {"codex-openai": "codex", "vscode-codex-openai": "vscode-codex",
 
 @cache
 def built_in_catalog():
-    environments = read_mapping(contained(ROOT, ".agents/config/environments.yml"))
-    catalog = read_mapping(contained(ROOT, ".agents/config/profiles.yml"))
+    environments = read_mapping(contained(INSTALL_ROOT, ".agents/config/environments.yml"))
+    catalog = read_mapping(contained(INSTALL_ROOT, ".agents/config/profiles.yml"))
     if not environments or not isinstance(catalog.get("profiles"), dict):
         raise ValueError("Install both catalogs from .agents/config")
     validate(catalog.get("models", {}), "profiles.yml models", "ids")
@@ -40,12 +40,10 @@ def definition(root, kind, key):
         value.update(version=1, id=key)
     # Retain custom v2 extensions. An upgraded installation may still have old built-ins.
     directory = "configurations" if environment else "model-profiles"
-    for base in dict.fromkeys((ROOT, root)):
-        path = contained(base, f".agents/{directory}/{key}.yml")
-        if not path.exists():
-            continue
+    path = contained(root, f".agents/{directory}/{key}.yml")
+    if path.exists():
         extra = read_mapping(path)
-        if extra.get("id") != key or (value is not None and raw is None and value != extra):
+        if extra.get("id") != key:
             raise ValueError(f"Conflicting {kind} ID or filename: {path.name}")
         if raw is None:
             value = extra
@@ -61,11 +59,10 @@ def catalog(root):
     environments, profiles, _ = built_in_catalog()
     def entries(kind, directory, items):
         keys = dict.fromkeys(items)
-        for base in dict.fromkeys((ROOT, root)):
-            for path in sorted(contained(base, ".agents/" + directory).glob("*.yml")):
-                if kind == "configuration" and path.stem in RENAMED:
-                    continue
-                keys[path.stem] = None
+        for path in sorted(contained(root, ".agents/" + directory).glob("*.yml")):
+            if kind == "configuration" and path.stem in RENAMED:
+                continue
+            keys[path.stem] = None
         return {key: definition(root, kind, key) for key in keys}
     configs = entries("configuration", "configurations", environments)
     choices = entries("profile", "model-profiles", profiles)

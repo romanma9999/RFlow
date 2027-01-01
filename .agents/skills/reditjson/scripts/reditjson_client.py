@@ -45,13 +45,13 @@ def launch(root, run_id, kind, folder, namespace, *, start=False, executable=Non
                "--repo-root", str(root), "--execution-kind", kind, "--full-run-id", run_id,
                "--run-folder", folder, "--worktree-namespace", namespace, "--python-executable", python]
     if not start:
-        result = subprocess.run(command, capture_output=True, timeout=30, text=True)
+        result = subprocess.run(command, cwd=root, capture_output=True, timeout=30, text=True)
         if result.returncode:
             raise RuntimeError(result.stderr.strip())
         return json.loads(result.stdout)
     path = endpoint(root, run_id)
     token = secrets.token_urlsafe(32)
-    process = subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+    process = subprocess.Popen(command, cwd=root, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
                                stderr=subprocess.DEVNULL, env=dict(os.environ, REDITJSON_OWNER_TOKEN=token),
                                start_new_session=os.name != "nt")
     try:

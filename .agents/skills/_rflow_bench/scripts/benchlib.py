@@ -19,14 +19,13 @@ from referencing import Registry, Resource
 from jsonschema.validators import validator_for
 
 
-REPO_ROOT = Path(__file__).resolve().parents[4]
-sys.path.insert(0, str(REPO_ROOT / ".agents/skills/_rflow_shared/scripts"))
-from rflow_config import concurrency_limit, interpreter
-from rflow_project import PATHS, CONFIG, bind_schema
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "_rflow_shared/scripts"))
+from rflow_config import INSTALL_ROOT, concurrency_limit, interpreter
+from rflow_project import ROOT as REPO_ROOT, PATHS, CONFIG, bind_schema
 
 BENCH_ROOT = Path(__file__).resolve().parents[1]
 SCHEMA_ROOT = BENCH_ROOT / "schemas"
-SHARED_SCHEMA_ROOT = REPO_ROOT / ".agents/skills/_rflow_shared/schemas"
+SHARED_SCHEMA_ROOT = INSTALL_ROOT / ".agents/skills/_rflow_shared/schemas"
 RUNS_ROOT = REPO_ROOT / PATHS["runtime"] / "rflow-bench/runs"
 AUTHORITY_EXCLUDES = {"__pycache__", ".git"}
 CANDIDATE_EXCLUDES = {"tests", "__pycache__"}
@@ -204,13 +203,13 @@ def freeze_suite(run_root: Path) -> dict[str, Any]:
     copy_tree(BENCH_ROOT, target)
     entrypoint = target / "entrypoint/SKILL.md"
     entrypoint.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(REPO_ROOT / ".agents/skills/rbench/SKILL.md", entrypoint)
+    shutil.copy2(INSTALL_ROOT / ".agents/skills/rbench/SKILL.md", entrypoint)
     snapshot_git = init_snapshot(target, "Freeze rbench suite")
-    source_commit = git(REPO_ROOT, "rev-parse", "HEAD").stdout.strip()
-    source_status = git(REPO_ROOT, "status", "--porcelain=v1", "--", ".agents/skills/_rflow_bench", ".agents/skills/rbench").stdout.strip()
+    source_commit = git(INSTALL_ROOT, "rev-parse", "HEAD").stdout.strip()
+    source_status = git(INSTALL_ROOT, "status", "--porcelain=v1", "--", ".agents/skills/_rflow_bench", ".agents/skills/rbench").stdout.strip()
     identity = {
         "source_commit": source_commit,
-        "source_tree": git(REPO_ROOT, "rev-parse", f"{source_commit}^{{tree}}").stdout.strip(),
+        "source_tree": git(INSTALL_ROOT, "rev-parse", f"{source_commit}^{{tree}}").stdout.strip(),
         "source_clean": not bool(source_status),
         "snapshot_commit": snapshot_git["commit"],
         "snapshot_tree": snapshot_git["tree"],
@@ -225,7 +224,7 @@ def freeze_suite(run_root: Path) -> dict[str, Any]:
 
 def _copy_candidate_worktree(prefixes: list[str], target: Path) -> None:
     for prefix in prefixes:
-        source = safe_join(REPO_ROOT, prefix)
+        source = safe_join(INSTALL_ROOT, prefix)
         if not source.exists():
             raise BenchError(f"allowlisted candidate path is missing: {prefix}")
         if source.is_dir():
@@ -243,8 +242,8 @@ def _copy_candidate_worktree(prefixes: list[str], target: Path) -> None:
 
 
 def _copy_candidate_ref(candidate_ref: str, prefixes: list[str], target: Path) -> None:
-    resolved = git(REPO_ROOT, "rev-parse", f"{candidate_ref}^{{commit}}").stdout.strip()
-    listed = git(REPO_ROOT, "ls-tree", "-r", "--name-only", resolved, "--", *prefixes).stdout.splitlines()
+    resolved = git(INSTALL_ROOT, "rev-parse", f"{candidate_ref}^{{commit}}").stdout.strip()
+    listed = git(INSTALL_ROOT, "ls-tree", "-r", "--name-only", resolved, "--", *prefixes).stdout.splitlines()
     if not listed:
         raise BenchError(f"candidate ref has no allowlisted files: {candidate_ref}")
     for raw in listed:
@@ -252,7 +251,7 @@ def _copy_candidate_ref(candidate_ref: str, prefixes: list[str], target: Path) -
             continue
         destination = target / raw
         destination.parent.mkdir(parents=True, exist_ok=True)
-        content = git(REPO_ROOT, "show", f"{resolved}:{raw}", text=False).stdout
+        content = git(INSTALL_ROOT, "show", f"{resolved}:{raw}", text=False).stdout
         destination.write_bytes(content)
 
 
@@ -263,8 +262,8 @@ def freeze_candidate(run_root: Path, candidate_ref: str, suite: dict[str, Any]) 
         for right in forbidden:
             if left == right or left.startswith(right + "/") or right.startswith(left + "/"):
                 raise BenchError(f"suite/candidate authority overlap: {left} <-> {right}")
-    resolved = git(REPO_ROOT, "rev-parse", f"{candidate_ref}^{{commit}}").stdout.strip()
-    status = git(REPO_ROOT, "status", "--porcelain=v1", "--", *prefixes).stdout.strip()
+    resolved = git(INSTALL_ROOT, "rev-parse", f"{candidate_ref}^{{commit}}").stdout.strip()
+    status = git(INSTALL_ROOT, "status", "--porcelain=v1", "--", *prefixes).stdout.strip()
     synthetic = candidate_ref == "HEAD" and bool(status)
     target = run_root / "candidate-snapshots" / hashlib.sha256((candidate_ref + resolved + status).encode()).hexdigest()[:12]
     target.mkdir(parents=True, exist_ok=False)
@@ -276,13 +275,13 @@ def freeze_candidate(run_root: Path, candidate_ref: str, suite: dict[str, Any]) 
         if (target / forbidden_path).exists():
             raise BenchError(f"candidate snapshot contains forbidden authority: {forbidden_path}")
     snapshot_git = init_snapshot(target, "Freeze rflow candidate")
-    remote = git(REPO_ROOT, "config", "--get", "remote.origin.url", check=False).stdout.strip()
-    repository_identity = remote or REPO_ROOT.resolve().as_posix()
+    remote = git(INSTALL_ROOT, "config", "--get", "remote.origin.url", check=False).stdout.strip()
+    repository_identity = remote or INSTALL_ROOT.resolve().as_posix()
     identity = {
         "repository_identity": repository_identity,
         "candidate_ref": candidate_ref,
         "source_commit": resolved,
-        "source_tree": git(REPO_ROOT, "rev-parse", f"{resolved}^{{tree}}").stdout.strip(),
+        "source_tree": git(INSTALL_ROOT, "rev-parse", f"{resolved}^{{tree}}").stdout.strip(),
         "source_clean": not bool(status),
         "synthetic": synthetic,
         "snapshot_commit": snapshot_git["commit"],

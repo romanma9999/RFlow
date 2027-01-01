@@ -317,7 +317,7 @@ class ResidentWorkerTests(unittest.TestCase):
         short_id = self._short(run_id)
         from rflow_runtime.criteria import freeze_source, projection_ledger
         from rflow_config import execution_settings
-        from rflow_project import CONFIG
+        from rflow_project import project_config
         assignment = self.worker_assignment(run_id, "worker-active", repo_root=repo_root)
         plan = run_folder / "plan.md"
         plan.parent.mkdir(parents=True, exist_ok=True)
@@ -326,7 +326,7 @@ class ResidentWorkerTests(unittest.TestCase):
         return {
             "kind": "execution_run",
             "state_version": 3,
-            "settings": execution_settings(CONFIG),
+            "settings": execution_settings(project_config(repo_root)),
             "source": freeze_source(plan, repo_root),
             "strict_judge": False,
             "worker_model": "sol",

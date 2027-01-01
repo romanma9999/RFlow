@@ -10,18 +10,15 @@ import sys
 from pathlib import Path
 from typing import Any
 
-REPO_ROOT = Path(__file__).resolve().parents[4]
-SHARED_SCRIPTS = REPO_ROOT / ".agents/skills/_rflow_shared/scripts"
+SHARED_SCRIPTS = Path(__file__).resolve().parents[2] / "_rflow_shared/scripts"
 if str(SHARED_SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SHARED_SCRIPTS))
 from batch_rules import BatchError, ownership_overlaps, ownership_path
 from rflow_yaml import YamlSubsetError, safe_load  # noqa: E402
+from rflow_project import ROOT as REPO_ROOT
 from json_schema_registry import SchemaRegistryError, build_validator  # noqa: E402
 
-SCHEMA_PATH = (
-    REPO_ROOT
-    / ".agents/skills/_rflow_shared/schemas/independence_assessment.schema.json"
-)
+SCHEMA_PATH = SHARED_SCRIPTS.parent / "schemas/independence_assessment.schema.json"
 
 
 class IndependenceError(RuntimeError):

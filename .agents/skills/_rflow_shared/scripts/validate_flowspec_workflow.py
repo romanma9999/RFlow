@@ -316,9 +316,12 @@ def validate_role_artifacts() -> list[str]:
     return evidence
 
 
-def validate_wave_architecture(document, specexec_root, *, repo_root=REPO_ROOT):
+def validate_wave_architecture(document, specexec_root, *, repo_root=None):
     """Require sequential cross-wave dependencies and dependency-free batches."""
     from rflow_config import contained
+
+    if repo_root is None:
+        repo_root = Path.cwd()
 
     def resolve_reference(raw):
         try:
@@ -454,7 +457,7 @@ def main() -> int:
 
     fixture_root = Path(args.fixture_root)
     if not fixture_root.is_absolute():
-        fixture_root = (REPO_ROOT / fixture_root).resolve()
+        fixture_root = fixture_root.resolve()
 
     try:
         role_evidence = validate_role_artifacts()

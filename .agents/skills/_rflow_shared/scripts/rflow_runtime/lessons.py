@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable, Iterable
 
+from rflow_config import INSTALL_ROOT
 from rflow_project import CONFIG, PATHS
 
 from .candidates import repository_root
@@ -112,7 +113,7 @@ def resolve_pain_store_path(main_workspace: Path) -> Path | None:
     workspace = Path(main_workspace).resolve()
     if repository_root(workspace) != workspace:
         raise ExecutionValidationError("Pain store must be resolved from the main workspace root")
-    contract = workspace / ".agents/skills/_rflow_shared/pain_store_contract.md"
+    contract = INSTALL_ROOT / ".agents/skills/_rflow_shared/pain_store_contract.md"
     if not contract.is_file():
         raise ExecutionValidationError("The canonical pain-store contract is unavailable")
     store = (workspace / PAIN_STORE_RELATIVE).resolve()

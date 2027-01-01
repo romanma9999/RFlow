@@ -44,6 +44,7 @@ try:
     )
     from reditjson_engine import (  # noqa: E402
         ENGINE_INSTANCE_ID,
+        REGISTRY_PATH,
         ReditjsonError,
         classify_path,
         replace_document,
@@ -180,7 +181,7 @@ def _engine_fingerprint(repo_root: Path) -> str:
     paths = [
         SCRIPT_DIR / "reditjson_engine.py",
         SCRIPT_DIR / "reditjson_worker.py",
-        repo_root / ".agents/skills/reditjson/rflow_json_registry.json",
+        REGISTRY_PATH,
         SHARED_SCRIPTS / "execution_runtime.py",
     ]
     paths.extend(sorted((SHARED_SCRIPTS / "rflow_runtime").glob("*.py")))

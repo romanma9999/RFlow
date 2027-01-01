@@ -118,7 +118,9 @@ def source_path_from_ref(ref: str) -> Path:
         fail(f"absolute paths are not allowed in refs: {ref!r}")
     if any(part == ".." for part in path.parts):
         fail(f"refs must not traverse outside the repository: {ref!r}")
-    return REPO_ROOT / path
+    if raw.startswith((".agents/skills/", ".agents/scripts/")):
+        return REPO_ROOT / path
+    return Path.cwd() / path
 
 
 def require_existing_ref(ref: str, label: str) -> None:

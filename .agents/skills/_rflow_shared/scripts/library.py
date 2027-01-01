@@ -10,7 +10,7 @@ import subprocess
 import sys
 
 from library_text import closure, fingerprint, markdown, sha
-from rflow_config import ROOT, contained, provider_for, read_mapping, resolve, specification_settings
+from rflow_config import contained, provider_for, read_mapping, resolve, specification_settings
 
 
 def document_paths(root, folder):
@@ -243,7 +243,7 @@ def compare(base, current):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--root", type=Path, default=ROOT)
+    parser.add_argument("--root", type=Path, default=Path.cwd())
     actions = parser.add_subparsers(dest="action", required=True)
     actions.add_parser("inspect")
     actions.add_parser("template")

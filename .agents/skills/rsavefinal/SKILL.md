@@ -37,7 +37,9 @@ Extract the finalized prompt text from the `### Prompt` section of the last `rfi
 
 ### Step 2 — Save the file
 
-- Create the resolved prompt directory if it does not exist.
+- Resolve `paths.prompts` against the active project root (default `prompts/`).
+  Create that directory if missing. Keep collision checks and all saves there,
+  including saves delegated by `rfinalize`. Never derive the target from the skill location.
 - Derive the filename from the prompt's purpose or topic — lowercase, hyphens instead of spaces, max ~40 characters, `.md` extension (e.g., `add-auth-middleware.md`, `refactor-state-store.md`).
 - Save the finalized prompt verbatim as the file content. Nothing else.
 

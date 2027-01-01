@@ -12,18 +12,18 @@ from pathlib import Path
 from typing import Any
 
 
-REPO_ROOT = Path(__file__).resolve().parents[4]
-SHARED_SCRIPTS = REPO_ROOT / ".agents/skills/_rflow_shared/scripts"
+SHARED_SCRIPTS = Path(__file__).resolve().parents[2] / "_rflow_shared/scripts"
 for directory in (SHARED_SCRIPTS, Path(__file__).resolve().parent):
     if str(directory) not in sys.path:
         sys.path.insert(0, str(directory))
 from rflow_runtime.tasks import read_prompt, validate_task
 from rflow_runtime.criteria import validate_projection, ExecutionValidationError
 from routing_validator import RoutingError, decide_route, parse_document
+from rflow_project import ROOT as REPO_ROOT
 from json_schema_registry import SchemaRegistryError, build_validator  # noqa: E402
 
 
-SCHEMA = REPO_ROOT / ".agents/skills/_rflow_shared/schemas/direct_execution_handoff.schema.json"
+SCHEMA = SHARED_SCRIPTS.parent / "schemas/direct_execution_handoff.schema.json"
 
 
 def canonical_digest(document: dict[str, Any]) -> str:

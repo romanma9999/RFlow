@@ -12,7 +12,7 @@ import yaml
 
 from copilot_profiles import check_ignored, profile_paths, render
 from rflow_catalog import RENAMED, catalog, definition, preferences, select, selected_layer
-from rflow_config import ROOT, contained, resolve, validate
+from rflow_config import INSTALL_ROOT, contained, resolve, validate
 
 LOCAL = "rflow.local.yml"
 CODEX = "/.codex/agents/rflow-local-*.toml"
@@ -107,7 +107,7 @@ def selection(root, previous, args):
     return local
 
 
-def missing_files(root, config):
+def missing_files(config):
     required = [".agents/scripts/rconfigrepo.py", ".agents/skills/_rflow_shared/scripts/rflow_flags.py",
                 ".agents/scripts/rinitrepo.py", ".agents/scripts/configuration.py",
                 ".agents/scripts/copilot_profiles.py", ".agents/skills/_rflow_shared/portable.md",
@@ -118,7 +118,7 @@ def missing_files(root, config):
                     ("rinitrepo", "rconfigrepo", "rcreate", "rfinalize", "rplan", "rexec", "rexecplan", "rexecbatch", "rverify"))
     if config.get("configuration"):
         required.extend((".agents/config/environments.yml", ".agents/config/profiles.yml"))
-    return [name for name in required if not contained(root, name).is_file()]
+    return [name for name in required if not contained(INSTALL_ROOT, name).is_file()]
 
 
 def summary(report):
@@ -176,7 +176,7 @@ def private_agents(config):
             if role == "planner":
                 continue
             filename = role.replace("_", "-") + ".toml"
-            template = contained(ROOT, ".codex/agents/rflow-" + filename)
+            template = contained(INSTALL_ROOT, ".codex/agents/rflow-" + filename)
             if not template.is_file():
                 raise ValueError("Install the reference .codex/agents templates for Codex support")
             text = template.read_text(encoding="utf-8")

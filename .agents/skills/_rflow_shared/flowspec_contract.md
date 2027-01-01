@@ -7,6 +7,9 @@ load_tier: workflow_on_demand
 # FlowSpec Contract
 
 FlowSpec turns Spec Kit features into indexed execution context for rflow.
+Read specifications from the active project's configured spec root. Write
+indexes, plans and staging data under that project's resolved prompt root.
+Keep both roots independent of the location of the installed helper.
 Rflow invocations are prompt/skill routing, not shell commands.
 
 Load `_rflow_shared/flowspec_role_prelude.md`,

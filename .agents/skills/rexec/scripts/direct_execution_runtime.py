@@ -10,8 +10,7 @@ import sys
 from typing import Any, Sequence
 
 
-REPO_ROOT = Path(__file__).resolve().parents[4]
-SHARED_SCRIPTS = REPO_ROOT / ".agents/skills/_rflow_shared/scripts"
+SHARED_SCRIPTS = Path(__file__).resolve().parents[2] / "_rflow_shared/scripts"
 if str(SHARED_SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SHARED_SCRIPTS))
 

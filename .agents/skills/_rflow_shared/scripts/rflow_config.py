@@ -8,7 +8,7 @@ import re
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[4]
+INSTALL_ROOT = Path(__file__).resolve().parents[4]
 SCHEMA = Path(__file__).resolve().parents[1] / "config.schema.json"
 ALIASES = {"sol": "gpt-6.2-sol", "terra": "gpt-5.6-terra"}
 COPILOT_ALIASES = {**ALIASES, "opus": "claude-opus-5.5"}
@@ -187,8 +187,8 @@ def library_policy(project):
     return policy
 
 
-def resolve(root=ROOT, *, project=None, local=None, overrides=None):
-    root = Path(root).resolve()
+def resolve(root=None, *, project=None, local=None, overrides=None):
+    root = Path.cwd() if root is None else Path(root).resolve()
     provided = (("project", project), ("local", local), ("arguments", overrides))
     if project is None:
         project = read_settings(root / "rflow.yml")

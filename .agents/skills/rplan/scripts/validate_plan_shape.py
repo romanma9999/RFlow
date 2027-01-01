@@ -11,12 +11,12 @@ from pathlib import Path
 from typing import Any
 
 
-REPO_ROOT = Path(__file__).resolve().parents[4]
-SHARED_SCRIPTS = REPO_ROOT / ".agents/skills/_rflow_shared/scripts"
-SCHEMA_ROOT = REPO_ROOT / ".agents/skills/_rflow_shared/schemas"
+SHARED_SCRIPTS = Path(__file__).resolve().parents[2] / "_rflow_shared/scripts"
+SCHEMA_ROOT = SHARED_SCRIPTS.parent / "schemas"
 if str(SHARED_SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SHARED_SCRIPTS))
 
+from rflow_project import ROOT as REPO_ROOT
 from rflow_runtime.tasks import plan_task, ExecutionValidationError
 from rflow_runtime.criteria import (
     PLACEHOLDER_VALUE_RE, LEVEL_2_HEADING_RE, CRITERIA_LEDGER_SECTION,

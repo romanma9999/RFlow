@@ -8,7 +8,7 @@ from typing import Any
 
 from rflow_project import project_config
 from rflow_yaml import YamlSubsetError, safe_load
-from rflow_config import concurrency_limit
+from rflow_config import INSTALL_ROOT, concurrency_limit
 
 
 class BatchError(RuntimeError):
@@ -200,7 +200,7 @@ def validate_batch_documents(index, root, max_concurrency, *, plans=None, proof=
     child_ids: list[str] = []
     plan_paths = set()
     normalized_children: list[dict[str, Any]] = []
-    plan_validator = root / ".agents/skills/rplan/scripts/validate_plan_shape.py"
+    plan_validator = INSTALL_ROOT / ".agents/skills/rplan/scripts/validate_plan_shape.py"
     if not plan_validator.is_file():
         raise BatchError("Cohesive plan validator is missing")
     for position, child in enumerate(children, start=1):
@@ -247,7 +247,7 @@ def validate_batch_documents(index, root, max_concurrency, *, plans=None, proof=
     assessment_path = _repo_path(root, index["independence_assessment_path"], label="independence_assessment_path")
     if proof is None and not assessment_path.is_file():
         raise BatchError("Independence assessment is missing")
-    independence_gate = root / ".agents/skills/rplan/scripts/independence_gate.py"
+    independence_gate = INSTALL_ROOT / ".agents/skills/rplan/scripts/independence_gate.py"
     checked = subprocess.run(
         [sys.executable, "-B", str(independence_gate), "-" if proof is not None else str(assessment_path),
          "--require-batch", "--json"],

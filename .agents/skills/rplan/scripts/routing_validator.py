@@ -11,20 +11,19 @@ from pathlib import Path
 from typing import Any
 
 
-REPO_ROOT = Path(__file__).resolve().parents[4]
-SHARED_SCRIPTS = REPO_ROOT / ".agents/skills/_rflow_shared/scripts"
+SHARED_SCRIPTS = Path(__file__).resolve().parents[2] / "_rflow_shared/scripts"
 for directory in (SHARED_SCRIPTS, Path(__file__).resolve().parent):
     if str(directory) not in sys.path:
         sys.path.insert(0, str(directory))
 
 from json_schema_registry import SchemaRegistryError, build_validator  # noqa: E402
 from batch_rules import BatchError, recommended_concurrency, validate_concurrency
-from rflow_project import CONFIG, project_config
+from rflow_project import CONFIG, ROOT as REPO_ROOT, project_config
 from rflow_flags import resolve_flags
 from rflow_yaml import YamlSubsetError, safe_load  # noqa: E402
 
 
-ROUTING_SCHEMA = REPO_ROOT / ".agents/skills/_rflow_shared/schemas/rplan_routing_assessment.schema.json"
+ROUTING_SCHEMA = SHARED_SCRIPTS.parent / "schemas/rplan_routing_assessment.schema.json"
 BATCH_FIELDS = (
     "multiple_cohesive_outcomes",
     "apparently_disjoint_ownership",
@@ -257,6 +256,7 @@ def _compose(
     repo_root: Path = REPO_ROOT,
     artifact_path: str | None = None,
     preview_proof: dict | None = None,
+    policy_root: Path | None = None,
 ) -> tuple[dict[str, Any], list[str]]:
     """Build a new assessment or check a stored one without changing its fields."""
     repo_root = repo_root.resolve()
@@ -269,7 +269,7 @@ def _compose(
 
     # Apply new preferences only while deriving. Revalidate saved decisions in isolation.
     try:
-        config = project_config(repo_root)
+        config = project_config(policy_root or repo_root)
         request = resolve_flags(config, "rplan", document.get("workflow_options", []), resume=not derive)
     except (OSError, ValueError) as exc:
         raise RoutingError(str(exc)) from exc
@@ -352,6 +352,12 @@ def decide_route(
 ) -> tuple[str, list[str]]:
     checked, reasons = _compose(document, force_single, repo_root=repo_root, artifact_path=artifact_path)
     return checked["selected_route"], reasons
+
+
+def fixture_route(document: dict[str, Any], fixture_root: Path) -> str:
+    """Check installed benchmark evidence using the active project's policy."""
+    checked, _ = _compose(document, False, repo_root=fixture_root, policy_root=REPO_ROOT)
+    return checked["selected_route"]
 
 
 def recommendation_projection(

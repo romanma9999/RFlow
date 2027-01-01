@@ -107,8 +107,8 @@ def setup(root, settings, project, info, patch, *, native=True):
     rules.extend(line for line in retained_rules(root) if line not in rules)
     update(".gitignore", managed(old(".gitignore"), "\n".join(rules), "# {}"))
     instruction = next(iter(info["rules"]), "AGENTS.md")
-    guide = ("Read the invoked .agents/skills/<name>/SKILL.md and its applicable contracts. "
-             "Use .agents/skills/_rflow_shared/portable.md for settings and capability checks.")
+    guide = ("Resolve .agents/skills/ and .agents/scripts/ references in RFlow roles from the invoked RFlow installation. "
+             "Run tools from this project root. Keep settings, prompts, specs and runtime data here.")
     if settings["features"]["specifications"]:
         guide += "\nUse the shared Spec Kit library through the RFlow library contract. Follow the FlowSpec contract for staging."
     update(instruction, managed(old(instruction), guide, "<!-- {} -->"))
@@ -306,7 +306,7 @@ def run(args, *, managed_setup=False):
                         if args.role in (None, role):
                             decision["blockers"].append(f"Codex profile mismatch for {role}. Reconcile the pinned settings.")
         if args.command == "doctor":
-            missing = active.missing_files(root, config)
+            missing = active.missing_files(config)
             report["installation"] = "incomplete" if missing else "present"
             if missing:
                 decision["blockers"].append("Install missing RFlow files: " + ", ".join(missing))

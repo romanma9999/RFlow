@@ -65,6 +65,15 @@ class ReditjsonMechanicsTests(unittest.TestCase):
         finally:
             remove_test_path(run_folder)
 
+    def test_batch_cannot_redirect_writes_to_another_project(self) -> None:
+        subprocess.run(["git", "init", "-q"], cwd=self.test_root, check=True)
+        for flag in (["--repo-root", str(self.test_root)], [f"--repo-root={self.test_root}"]):
+            batch = execute_batch([{"id": "write", "argv": [
+                "init", *flag, "--file", "other.json", "--value-json", "{}"
+            ]}], repo_root=REPO_ROOT)
+            self.assertNotEqual(0, batch.returncode)
+            self.assertFalse((self.test_root / "other.json").exists())
+
     def test_batch_is_ordered_and_fail_fast(self) -> None:
         target = self.test_root / "ordered.json"
         target.write_text('{"value":0}\n', encoding="utf-8")

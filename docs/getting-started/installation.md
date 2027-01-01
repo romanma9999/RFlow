@@ -2,6 +2,46 @@
 
 [Documentation](../README.md) · [Next, choose a host](../configuration/overview.md)
 
+The installation supplies skills, scripts, schemas and built-in catalogs.
+Run tools from the **target project root**. Each project owns its settings,
+generated agents, saved prompts, specs, plans, lessons and execution state.
+A local installation simply places both roots in the same directory.
+
+## Personal installation for GitHub Copilot
+
+Keep a trusted RFlow checkout in a stable location. From that checkout run
+these commands once with Python 3.11+ (on Windows use `py -3` for `python`).
+
+```sh
+python -B .agents/scripts/install_skills.py --dry-run
+python -B .agents/scripts/install_skills.py
+```
+
+This registers all 22 skills under `~/.copilot/skills/`, the personal directory
+used by [GitHub Copilot](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills)
+and [VS Code](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference).
+Each entry points back to the checkout. Allow the client to read it. Rerun
+after moving or updating RFlow. The installer refuses conflicting or edited
+entries. Use `--destination PATH` for another host's skills directory.
+Avoid registering duplicates in a client that already discovers a local copy.
+
+Start a fresh session in a project and try `/rcreate`. For tools, install
+the dependencies below once in a trusted interpreter accessible to the client.
+In each project use `rinitrepo` for optional setup and `rinitrepo doctor` to
+check it. For terminal commands replace the relative script path with its
+absolute installed path, keeping the project as the working directory.
+For example, with that interpreter active, substitute your own checkout path.
+
+```sh
+python -B "/path/to/RFlow/.agents/scripts/rinitrepo.py" use vscode-copilot --profile inherit
+python -B "/path/to/RFlow/.agents/scripts/rinitrepo.py" doctor
+```
+
+Use `copilot-desktop` for the standalone app. Discovery works across projects
+independently of the active environment selection in each checkout.
+
+## Project installation
+
 Use this checkout directly, or copy the complete `.agents/skills/` tree including
 both underscore-prefixed directories, `.agents/scripts/` and `.agents/config/`
 to the root of your Git project. For a new project run `git init`. In an existing project, review

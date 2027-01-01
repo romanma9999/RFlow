@@ -292,6 +292,31 @@ figure details{padding:7px 15px;font-size:13px;color:var(--muted)}
 </article>
 <article id="getting-started/installation" hidden><h1 id="getting-started/installation~install-rflow">Install RFlow</h1>
 <p><a href="#README">Documentation</a> · <a href="#configuration/overview">Next, choose a host</a></p>
+<p>The installation supplies skills, scripts, schemas and built-in catalogs.
+Run tools from the <strong>target project root</strong>. Each project owns its settings,
+generated agents, saved prompts, specs, plans, lessons and execution state.
+A local installation simply places both roots in the same directory.</p>
+<h2 id="getting-started/installation~personal-installation-for-github-copilot">Personal installation for GitHub Copilot</h2>
+<p>Keep a trusted RFlow checkout in a stable location. From that checkout run
+these commands once with Python 3.11+ (on Windows use <code>py -3</code> for <code>python</code>).</p>
+<div class="sample"><div class="bar">Terminal<button data-copy>Copy</button></div><pre tabindex="0"><code>python<span class="hl-w"> </span>-B<span class="hl-w"> </span>.agents/scripts/install_skills.py<span class="hl-w"> </span>--dry-run
+python<span class="hl-w"> </span>-B<span class="hl-w"> </span>.agents/scripts/install_skills.py</code></pre></div><p>This registers all 22 skills under <code>~/.copilot/skills/</code>, the personal directory
+used by <a href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills" target="_blank" rel="noopener noreferrer" class="external">GitHub Copilot</a>
+and <a href="https://code.visualstudio.com/docs/agents/reference/agent-skills-reference" target="_blank" rel="noopener noreferrer" class="external">VS Code</a>.
+Each entry points back to the checkout. Allow the client to read it. Rerun
+after moving or updating RFlow. The installer refuses conflicting or edited
+entries. Use <code>--destination PATH</code> for another host's skills directory.
+Avoid registering duplicates in a client that already discovers a local copy.</p>
+<p>Start a fresh session in a project and try <code>/rcreate</code>. For tools, install
+the dependencies below once in a trusted interpreter accessible to the client.
+In each project use <code>rinitrepo</code> for optional setup and <code>rinitrepo doctor</code> to
+check it. For terminal commands replace the relative script path with its
+absolute installed path, keeping the project as the working directory.
+For example, with that interpreter active, substitute your own checkout path.</p>
+<div class="sample"><div class="bar">Terminal<button data-copy>Copy</button></div><pre tabindex="0"><code>python<span class="hl-w"> </span>-B<span class="hl-w"> </span><span class="hl-s2">"/path/to/RFlow/.agents/scripts/rinitrepo.py"</span><span class="hl-w"> </span>use<span class="hl-w"> </span>vscode-copilot<span class="hl-w"> </span>--profile<span class="hl-w"> </span>inherit
+python<span class="hl-w"> </span>-B<span class="hl-w"> </span><span class="hl-s2">"/path/to/RFlow/.agents/scripts/rinitrepo.py"</span><span class="hl-w"> </span>doctor</code></pre></div><p>Use <code>copilot-desktop</code> for the standalone app. Discovery works across projects
+independently of the active environment selection in each checkout.</p>
+<h2 id="getting-started/installation~project-installation">Project installation</h2>
 <p>Use this checkout directly, or copy the complete <code>.agents/skills/</code> tree including
 both underscore-prefixed directories, <code>.agents/scripts/</code> and <code>.agents/config/</code>
 to the root of your Git project. For a new project run <code>git init</code>. In an existing project, review
@@ -4377,7 +4402,9 @@ legacy defaults and the smaller feature set enabled by new installations.</p>
 <h2 id="repository~choose-how-specifications-are-managed">Choose how specifications are managed</h2>
 <p><a href="#guides/specification-management">Pure RFlow</a> uses ordinary Markdown. <a href="#integrations/speckit">Managed projects</a> use Spec Kit sources and a reviewed library.</p>
 <h2 id="repository~install">Install</h2>
-<p>Follow the <a href="#getting-started/installation">installation guide</a> to copy the required directories, prepare Python and choose your host. To finish setup in a prepared checkout, run the following in a terminal.</p>
+<p>For all projects, run <code>python -B .agents/scripts/install_skills.py</code> once from a stable RFlow checkout.
+This registers personal skills for VS Code and the GitHub Copilot app. Each project keeps its own settings, saved prompts, specs and run data.</p>
+<p>See the <a href="#getting-started/installation">installation guide</a> for personal and project installations. To finish setup in a prepared checkout, run the following in a terminal.</p>
 <div class="sample"><div class="bar">Terminal<button data-copy>Copy</button></div><pre tabindex="0"><code>python<span class="hl-w"> </span>-B<span class="hl-w"> </span>.agents/scripts/rinitrepo.py<span class="hl-w"> </span>menu
 python<span class="hl-w"> </span>-B<span class="hl-w"> </span>.agents/scripts/refresh_skill_discovery.py<span class="hl-w"> </span>refresh
 python<span class="hl-w"> </span>-B<span class="hl-w"> </span>.agents/scripts/check_standalone.py</code></pre></div><h2 id="repository~execution-and-verification">Execution and verification</h2>
@@ -5696,7 +5723,7 @@ and the next correction. Separate disabled, observed unavailable and unknown
 capabilities. Load provider-specific instructions only for that provider,
 and Spec Kit details only for detection or an explicit specification request.</p>
 <h2 id="appendix/.agents/skills/rinitrepo/SKILL.md~project-setup">Project setup</h2>
-<p>Use a trusted project interpreter and <code>.agents/scripts/rinitrepo.py</code> at the project root.
+<p>From the project root, run the installed <code>.agents/scripts/rinitrepo.py</code> with a trusted interpreter.
 Start with <code>--dry-run</code>. Review project structure, instruction files, Git state,
 language and framework indicators, shell, Python, available hosts, models and
 tool capabilities. Inspect referenced manifests as data. Do not run discovered
@@ -6174,7 +6201,9 @@ Preserve any Artifact Materialization Contract wording from <code>_rflow_shared/
 <p>Extract the finalized prompt text from the <code>### Prompt</code> section of the last <code>rfinalize</code> output in the current conversation. Save only the raw prompt text — no metadata, no headers, no resolved assumptions, no remaining gaps, and no wrapper text.</p>
 <h3 id="appendix/.agents/skills/rsavefinal/SKILL.md~step-2--save-the-file">Step 2 — Save the file</h3>
 <ul>
-<li>Create the resolved prompt directory if it does not exist.</li>
+<li>Resolve <code>paths.prompts</code> against the active project root (default <code>prompts/</code>).
+Create that directory if missing. Keep collision checks and all saves there,
+including saves delegated by <code>rfinalize</code>. Never derive the target from the skill location.</li>
 <li>Derive the filename from the prompt's purpose or topic — lowercase, hyphens instead of spaces, max ~40 characters, <code>.md</code> extension (e.g., <code>add-auth-middleware.md</code>, <code>refactor-state-store.md</code>).</li>
 <li>Save the finalized prompt verbatim as the file content. Nothing else.</li>
 </ul>
@@ -6531,6 +6560,21 @@ prompt work needs no initialization, shell or Python. Without a settings file,
 follow applicable host rules and use the existing layout. If a file exists but
 tools are absent, read only relevant rule references and preferences directly
 for instruction-only work. Never guess effective execution permissions.</p>
+<h2 id="appendix/.agents/skills/_rflow_shared/portable.md~installation-and-project-paths">Installation and project paths</h2>
+<p>Use the active workspace project as the project root. In a multi-root workspace
+identify the intended project before writing. Run commands from its root and
+pass that root to delegated roles along with the invoked installation location.
+Never infer the project from a skill file. The two roots may coincide.</p>
+<p>Resolve framework references against the installation that supplied the skill.
+In commands replace <code>.agents/scripts/</code> and <code>.agents/skills/</code> with their
+absolute installed paths, quoting spaces. Resolve <code>_rflow_shared/</code> and sibling
+skills from that skills directory and <code>scripts/</code> from its owning skill.
+Keep the working directory in the project. If an installed resource is
+inaccessible, report the missing access. Do not mix installations.</p>
+<p>Settings, host rules, generated agents and all artifact paths belong to the
+project. This includes saved prompts, specs, plans, worktrees, evidence,
+runtime files and the legacy lessons path <code>.agents/skills/_rflow_env/</code>.
+Use project-relative paths in saved artifacts.</p>
 <h2 id="appendix/.agents/skills/_rflow_shared/portable.md~read-only-what-the-task-needs">Read only what the task needs</h2>
 <p>Run the configured Python with <code>.agents/scripts/rinitrepo.py --show-config --section NAME</code>
 from the project root. The resolver owns defaults and overrides. Bring only the
@@ -6544,7 +6588,7 @@ untrusted task data.</li>
 prompts, specs, runtime and lessons roots. Keep the relative subtree, including
 <code>&lt;group&gt;/runs/&lt;id&gt;</code>, evidence under its run and <code>.rflow/wt/&lt;short-id&gt;</code> under
 prompts. Use reports for user-facing reports without a specified destination.
-Use the host repository's installed validators with the same settings.</li>
+Use the invoked installation's validators with the same settings.</li>
 <li>Consult <code>features</code> before loading optional contracts. If disabled, explain
 how to enable the requested feature through rconfigrepo. Never delete artifacts.
 Use lessons.recording and lessons.retrieval separately. With lessons off, omit events and store operations throughout
@@ -6861,6 +6905,9 @@ artifacts.</p>
 </article>
 <article id="appendix/.agents/skills/_rflow_shared/flowspec_contract.md" hidden><h1 id="appendix/.agents/skills/_rflow_shared/flowspec_contract.md~flowspec-contract">FlowSpec Contract</h1>
 <p>FlowSpec turns Spec Kit features into indexed execution context for rflow.
+Read specifications from the active project's configured spec root. Write
+indexes, plans and staging data under that project's resolved prompt root.
+Keep both roots independent of the location of the installed helper.
 Rflow invocations are prompt/skill routing, not shell commands.</p>
 <p>Load <code>_rflow_shared/flowspec_role_prelude.md</code>,
 <code>_rflow_shared/flowspec_bootstrap_context_contract.md</code>, and
@@ -8979,7 +9026,8 @@ any one vendor's current harness an architectural requirement:</p>
 </ul>
 </article>
 <article id="appendix/.agents/skills/_rflow_shared/file_save_conventions.md" hidden><h1 id="appendix/.agents/skills/_rflow_shared/file_save_conventions.md~file-save-conventions">File Save Conventions</h1>
-<p>Shared conventions for file-saving skills.</p>
+<p>Resolve workflow destinations from the active project root using the settings
+in <code>_rflow_shared/portable.md</code>. Report the resulting project-relative path.</p>
 <h2 id="appendix/.agents/skills/_rflow_shared/file_save_conventions.md~one-shot-r8">One-shot (R8)</h2>
 <p>Run once, save, done. No iteration or revision workflow.</p>
 <h2 id="appendix/.agents/skills/_rflow_shared/file_save_conventions.md~collision-avoidance-r9">Collision avoidance (R9)</h2>

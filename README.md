@@ -64,7 +64,10 @@ rcreate Address R1 and R3 from this review.
 
 ## Install
 
-Follow the [installation guide](docs/getting-started/installation.md) to copy the required directories, prepare Python and choose your host. To finish setup in a prepared checkout, run the following in a terminal.
+For all projects, run `python -B .agents/scripts/install_skills.py` once from a stable RFlow checkout.
+This registers personal skills for VS Code and the GitHub Copilot app. Each project keeps its own settings, saved prompts, specs and run data.
+
+See the [installation guide](docs/getting-started/installation.md) for personal and project installations. To finish setup in a prepared checkout, run the following in a terminal.
 
 ```sh
 python -B .agents/scripts/rinitrepo.py menu

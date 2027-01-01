@@ -4,7 +4,8 @@ canonical_path: .agents/skills/_rflow_shared/file_save_conventions.md
 
 # File Save Conventions
 
-Shared conventions for file-saving skills.
+Resolve workflow destinations from the active project root using the settings
+in `_rflow_shared/portable.md`. Report the resulting project-relative path.
 
 ## One-shot (R8)
 Run once, save, done. No iteration or revision workflow.

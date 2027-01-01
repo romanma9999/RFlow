@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-24T12:07:12+00:00",
+  "generated_at_utc": "2027-01-01T18:30:28+00:00",
   "skill_count": 22,
   "skills": [
     {
@@ -111,8 +111,8 @@
       "description": "Inspect, initialize or validate RFlow settings, host integrations and optional Spec Kit feature discovery.",
       "name": "rinitrepo",
       "path": ".agents/skills/rinitrepo/SKILL.md",
-      "sha256": "31d9b284bc8a1feabb734a2f8a4c4e639ce2d234dc9fc5bc01a863a46e90fd7c",
-      "size_bytes": 4596
+      "sha256": "85030c8a9ec4b833bd276eb7a799662ba4fceecf955b4173b17d39890e2b65ec",
+      "size_bytes": 4606
     },
     {
       "argument_hint": "[--dry-run|--no-dry-run] [--exec|--no-exec] [--route <route>] [--assurance <level>] [--model <worker-alias>] [--effort <effort>] [--fix-cycles <N|auto>] [--max-concurrency <N>] [--plan-group <subpath>] [--plan-prefix <slug>] [notes]",
@@ -151,8 +151,8 @@
       "description": "Save the finalized prompt from rfinalize as a standalone file under the configured prompt root. No metadata or headers.",
       "name": "rsavefinal",
       "path": ".agents/skills/rsavefinal/SKILL.md",
-      "sha256": "7c0a3f475d61647d9d8e9b42e889aa5bb3fc67f7210e63502840a8e200ca3a68",
-      "size_bytes": 2848
+      "sha256": "db5db8dce49c68b0f7a1dff339fcc222a0aee3c464cf3f47358e24cc459a3828",
+      "size_bytes": 3039
     },
     {
       "argument_hint": "<explicit target/scope> [simplification notes]",

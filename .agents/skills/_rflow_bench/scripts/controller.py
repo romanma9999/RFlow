@@ -22,7 +22,7 @@ from controller_bootstrap import ensure_controller_runtime
 
 if __name__ == "__main__":
     ensure_controller_runtime(
-        Path(__file__).resolve().parents[4],
+        Path.cwd(),
         Path(__file__),
         sys.argv[1:],
     )
@@ -31,7 +31,7 @@ SHARED_SCRIPTS = Path(__file__).resolve().parents[2] / "_rflow_shared/scripts"
 if str(SHARED_SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SHARED_SCRIPTS))
 
-from rflow_config import concurrency_limit
+from rflow_config import INSTALL_ROOT, concurrency_limit
 from rflow_project import CONFIG, PATHS
 from execution_runtime import WORKER_MODEL_ALIASES, WORKER_REASONING_EFFORTS
 
@@ -440,7 +440,7 @@ def _build_run(
     suite_errors = validate_suite()
     if suite_errors:
         raise BenchError("suite validation failed: " + "; ".join(suite_errors))
-    source_short = git(REPO_ROOT, "rev-parse", "--short=10", configurations[0]["candidate_ref"]).stdout.strip()
+    source_short = git(INSTALL_ROOT, "rev-parse", "--short=10", configurations[0]["candidate_ref"]).stdout.strip()
     run_id = f"{compact_utc()}-{source_short}"
     run_root = RUNS_ROOT / run_id
     run_root.mkdir(parents=True, exist_ok=False)

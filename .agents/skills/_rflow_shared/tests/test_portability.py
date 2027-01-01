@@ -42,6 +42,97 @@ class PortableTests(unittest.TestCase):
             [sys.executable, "-B", str(ROOT / ".agents/scripts/rinitrepo.py"), *args],
             cwd=self.repo, text=True))
 
+    def test_personal_install_preview_collisions_and_refresh(self):
+        target = self.repo / "personal skills"
+        command = [sys.executable, "-B", str(ROOT / ".agents/scripts/install_skills.py"),
+                   "--destination", str(target)]
+        subprocess.check_output([*command, "--dry-run"], cwd=self.repo)
+        self.assertFalse(target.exists())
+        self.write("personal skills/rverify/SKILL.md", "user skill")
+        self.assertNotEqual(0, subprocess.run(command, cwd=self.repo, capture_output=True).returncode)
+        self.assertEqual(["rverify"], os.listdir(target))
+        (target / "rverify/SKILL.md").unlink()
+        (target / "rverify").rmdir()
+        subprocess.check_output(command, cwd=self.repo)
+        entries = sorted(target.glob("*/SKILL.md"))
+        self.assertEqual(len(list(SKILLS.glob("*/SKILL.md"))), len(entries))
+        for entry in entries:
+            source = SKILLS / entry.relative_to(target)
+            header = source.read_text().split("---", 2)[1]
+            self.assertIn(header, entry.read_text())
+            self.assertIn(source.as_posix(), entry.read_text())
+        self.assertIn(b"0 updated", subprocess.check_output(command, cwd=self.repo))
+        entries[0].write_text("my changes" + entries[0].read_text())
+        self.assertNotEqual(0, subprocess.run(command, cwd=self.repo, capture_output=True).returncode)
+        self.assertTrue(entries[0].read_text().startswith("my changes"))
+
+    def test_two_projects_one_installation(self):
+        install = self.repo / "shared installation"
+        shutil.copytree(ROOT / ".agents", install / ".agents",
+                        ignore=shutil.ignore_patterns("__pycache__", "tests", "_rflow_env"))
+        # Settings belonging to the installation's own project must never be loaded.
+        (install / "rflow.local.yml").write_text("invalid: [")
+        self.write("shared installation/.agents/model-profiles/broken.yml", "invalid: [")
+        helper = install / ".agents/scripts/rinitrepo.py"
+        specs = install / ".agents/skills/_rflow_shared/scripts/speckit.py"
+        editor = install / ".agents/skills/reditjson/scripts/reditjson.py"
+        fixture = SKILLS / "_rflow_shared/tests/fixtures/speckit-to-rflow"
+
+        def run(cwd, script, *args):
+            return json.loads(subprocess.check_output([sys.executable, "-B", str(script), *args],
+                                                      cwd=cwd, text=True))
+        for name in ("vscode-copilot", "copilot-desktop"):
+            project = self.repo / name
+            shutil.copytree(fixture, project)
+            subprocess.run(["git", "init", "-q"], cwd=project, check=True)
+            with (project / "rflow.yml").open("a") as config:
+                config.write(f"\npaths: {{prompts: tasks-{name}, lessons: .runtime/notes}}\n")
+            run(project, helper, "use", name, "--profile", "inherit")
+            self.assertIn(name, run(project, helper, "list")["configurations"])
+            self.assertEqual("present", run(project, helper, "doctor")["installation"])
+            result = run(project, specs, "create", "001-login", "--apply")
+            self.assertEqual(f"tasks-{name}/flowspecs/001-login/index.yml", result["index"])
+            self.assertTrue((project / result["index"]).is_file())
+            folder = run(project, helper, "--show-config", "--section", "paths")["prompts"]
+            self.assertEqual(f"tasks-{name}", folder)
+            path = f"{folder}/example/runs/smoke/run.json"
+            self.write(f"{name}/{path}", "{}")
+            info = run(self.repo, editor, "classify", "--repo-root", name, "--file", path, "--json")
+            self.assertTrue(info["classification"]["protected"])
+            self.assertFalse((project / ".agents/skills").exists())
+        for name in ("vscode-copilot", "copilot-desktop"):
+            project = self.repo / name
+            self.assertEqual(name, run(project, helper, "show")["configuration"])
+            self.assertEqual([f"tasks-{name}"], [p.name for p in project.glob("tasks-*")])
+        self.assertFalse((self.repo / "rflow.local.yml").exists())
+        self.assertEqual({".agents", "rflow.local.yml"}, set(os.listdir(install)))
+        self.assertEqual("invalid: [", (install / "rflow.local.yml").read_text())
+        (install / ".agents/skills/rcreate/SKILL.md").unlink()
+        self.assertEqual("incomplete", run(project, helper, "doctor")["installation"])
+
+    def test_external_project_definition_and_library(self):
+        self.write("rflow.yml", "version: 2\npaths: {specs: designs, prompts: briefs}\n")
+        self.write("designs/project.md", "# Local project\n")
+        self.write("specs/other.md", "# Unrelated\n")
+
+        def inspect(name):
+            script = SKILLS / "_rflow_shared/scripts" / name
+            return json.loads(subprocess.check_output([sys.executable, "-B", str(script), "inspect"],
+                                                      cwd=self.repo, text=True))
+
+        self.assertEqual("designs/project.md", inspect("project_definition.py")["path"])
+        self.assertEqual(["designs/project.md"], list(inspect("library.py")["files"]))
+        prefs = ROOT / ".agents/scripts/rconfigrepo.py"
+        settings = json.loads(subprocess.check_output([sys.executable, "-B", str(prefs), "show", "paths"],
+                                                      cwd=self.repo, text=True))
+        self.assertEqual("briefs", settings["prompts"])
+
+    def test_external_benchmark_uses_installed_evidence_and_project_policy(self):
+        self.write("rflow.yml", "version: 1\npaths: {prompts: tasks}\nexecution: {max_concurrency: 1}\n")
+        subprocess.run([sys.executable, "-B", str(SKILLS / "_rflow_bench/scripts/controller.py"),
+                        "validate"], cwd=self.repo, check=True, stdout=subprocess.DEVNULL)
+        self.assertEqual({".git", "rflow.yml"}, set(os.listdir(self.repo)))
+
     def test_empty_dry_run_and_idempotent_setup(self):
         self.assertIn("rflow.yml", self.setup_command("--dry-run")["changes"])
         self.assertEqual([".git"], os.listdir(self.repo))
@@ -271,7 +362,7 @@ class PortableTests(unittest.TestCase):
         self.assertEqual("compact", resolve(self.repo)["context_mode"])
         self.assert_setup_error("Unavailable model", "validate", "--available-model", "local/nemotron")
         self.assertEqual("blocked", self.setup_command("doctor", "--available-model", "other")["status"])
-        self.assertEqual("incomplete", self.setup_command("doctor")["installation"])
+        self.assertEqual("present", self.setup_command("doctor")["installation"])
         self.setup_command("models", "--profile", "gemma")
         self.assertEqual("Gemma 4 (local)", resolve(self.repo)["roles"]["executor"]["model"])
         self.setup_command("use", "codex-openai", "--model", "openai=my-openai")
@@ -582,6 +673,12 @@ model_ids: {codex-openai: {openai: my-model}}
         for directory in ("_rflow_shared", "reditjson", "rexecplan", "rplan"):
             shutil.copytree(SKILLS / directory, self.repo / ".agents/skills" / directory,
                             ignore=shutil.ignore_patterns("tests", "__pycache__"))
+        self.check_portable_client(local=True)
+
+    def test_external_portable_client(self):
+        self.check_portable_client(local=False)
+
+    def check_portable_client(self, *, local):
         self.write("rflow.yml", """version: 1
 environment: {platform: generic}
 paths: {runtime: .local/state, prompts: docs/tasks, lessons: .local/state/notes}
@@ -589,9 +686,10 @@ models: {default: custom, executor: {model: fast}}
 """)
         self.setup_command()
         self.repo = self.repo.rename(self.repo.with_name(self.repo.name + "-moved"))
+        skills = self.repo / ".agents/skills" if local else SKILLS
         self.addCleanup(shutil.rmtree, self.repo)
         env = {**os.environ, "PATH": str(Path(sys.executable).parent), "RFLOW_PYTHON": sys.executable}
-        client = str(self.repo / ".agents/skills/reditjson/scripts/reditjson_client.py")
+        client = str(skills / "reditjson/scripts/reditjson_client.py")
         run_id = "smoke"
         short = hashlib.sha256(run_id.encode()).hexdigest()[:16]
         ns = f"docs/tasks/.rflow/wt/{short}"
@@ -604,7 +702,7 @@ models: {default: custom, executor: {model: fast}}
                                   timeout=25, capture_output=True, **kwargs)
         code = """
 import sys
-sys.path[:0] = ['.agents/skills/'+k+'/scripts' for k in ['_rflow_shared','reditjson','rexecplan','rplan']]
+sys.path[:0] = [sys.argv[1]+'/'+k+'/scripts' for k in ['_rflow_shared','reditjson','rexecplan','rplan']]
 from execution_runtime import worker_runtime_config, DEFAULT_SCHEMA_STORE
 from worktree_lifecycle import central_root
 from reditjson_engine import classify_path
@@ -617,7 +715,7 @@ assert classify_path(Path.cwd(),'docs/tasks/a/runs/smoke/run.json').protected
 schema=DEFAULT_SCHEMA_STORE.validator('execution_run').schema
 assert schema['properties']['run_folder']['pattern'].startswith('^docs/tasks/')
 """
-        subprocess.run([sys.executable, "-c", code], cwd=self.repo, env=env, check=True)
+        subprocess.run([sys.executable, "-c", code, str(skills)], cwd=self.repo, env=env, check=True)
         preflight = call("preflight")
         self.assertEqual(0, preflight.returncode, preflight.stderr)
         start = call("start")

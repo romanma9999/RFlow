@@ -17,9 +17,9 @@ import spec_analysis
 from library import Library
 from library_text import fingerprint, sha
 from rflow_yaml import safe_load
-from rflow_config import ROOT, concurrency_limit, contained, provider_for, read_mapping, resolve, specification_settings
+from rflow_config import INSTALL_ROOT, concurrency_limit, contained, provider_for, read_mapping, resolve, specification_settings
 
-sys.path.insert(0, str(ROOT / ".agents/skills/rplan/scripts"))
+sys.path.insert(0, str(INSTALL_ROOT / ".agents/skills/rplan/scripts"))
 import validate_plan_shape as shape
 from validate_flowspec_workflow import CheckFailure, validate_wave_architecture
 
@@ -427,7 +427,7 @@ def write(path, data, replace=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--root", type=Path, default=ROOT)
+    parser.add_argument("--root", type=Path, default=Path.cwd())
     commands = parser.add_subparsers(dest="action", required=True)
     sync = commands.add_parser("sync", help="Preview a feature index or apply its reviewed changes")
     sync.add_argument("feature")

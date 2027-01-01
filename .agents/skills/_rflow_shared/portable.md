@@ -6,6 +6,25 @@ follow applicable host rules and use the existing layout. If a file exists but
 tools are absent, read only relevant rule references and preferences directly
 for instruction-only work. Never guess effective execution permissions.
 
+## Installation and project paths
+
+Use the active workspace project as the project root. In a multi-root workspace
+identify the intended project before writing. Run commands from its root and
+pass that root to delegated roles along with the invoked installation location.
+Never infer the project from a skill file. The two roots may coincide.
+
+Resolve framework references against the installation that supplied the skill.
+In commands replace `.agents/scripts/` and `.agents/skills/` with their
+absolute installed paths, quoting spaces. Resolve `_rflow_shared/` and sibling
+skills from that skills directory and `scripts/` from its owning skill.
+Keep the working directory in the project. If an installed resource is
+inaccessible, report the missing access. Do not mix installations.
+
+Settings, host rules, generated agents and all artifact paths belong to the
+project. This includes saved prompts, specs, plans, worktrees, evidence,
+runtime files and the legacy lessons path `.agents/skills/_rflow_env/`.
+Use project-relative paths in saved artifacts.
+
 ## Read only what the task needs
 
 Run the configured Python with `.agents/scripts/rinitrepo.py --show-config --section NAME`
@@ -20,7 +39,7 @@ relevant fields into context. Reuse the result for the invocation.
   prompts, specs, runtime and lessons roots. Keep the relative subtree, including
   `<group>/runs/<id>`, evidence under its run and `.rflow/wt/<short-id>` under
   prompts. Use reports for user-facing reports without a specified destination.
-  Use the host repository's installed validators with the same settings.
+  Use the invoked installation's validators with the same settings.
 - Consult `features` before loading optional contracts. If disabled, explain
   how to enable the requested feature through rconfigrepo. Never delete artifacts.
   Use lessons.recording and lessons.retrieval separately. With lessons off, omit events and store operations throughout

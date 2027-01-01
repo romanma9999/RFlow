@@ -2,11 +2,12 @@
 import argparse
 import hashlib
 import json
+from pathlib import Path
 import re
 import sys
 
 from library_text import fingerprint, markdown, sha
-from rflow_config import ROOT, contained, parse_mapping, read_mapping, resolve, specification_settings
+from rflow_config import contained, parse_mapping, read_mapping, resolve, specification_settings
 
 
 def source_path(config):
@@ -153,12 +154,13 @@ def main():
     commands.add_parser("preview").add_argument("binding")
     args = parser.parse_args()
     try:
-        config = resolve(ROOT)
-        result = inspect(ROOT, config)
+        root = Path.cwd()
+        config = resolve(root)
+        result = inspect(root, config)
         if args.action == "preview":
             result = preview(result, args.binding, sys.stdin.buffer.read())
         elif args.action == "status":
-            result = status(ROOT, config, result)
+            result = status(root, config, result)
         print(json.dumps(result, indent=2))
     except (OSError, ValueError) as error:
         parser.error(str(error))
