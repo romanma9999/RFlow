@@ -1,5 +1,10 @@
 # RFlow changes
 
+## RFlow plugin 1.2.0
+
+- Added a [Windows offline ZIP](docs/getting-started/installation.md#offline-installation-on-windows) with install and uninstall scripts, Python packages and a quick guide.
+- Both distribution methods supply the same 22 skills. Offline setup uses the bundled packages and keeps project files in place.
+
 ## RFlow plugin 1.1.0
 
 - Run `rinitrepo` to set up RFlow tools once per Windows user. Copilot asks before installing or updating them and reuses them across projects.

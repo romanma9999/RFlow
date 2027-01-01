@@ -8,7 +8,7 @@ argument-hint: "[menu | show | doctor | configuration request]"
 
 ## Windows Copilot plugin
 
-When invoked through the Windows plugin, check the per-user runtime **before**
+When invoked through the Windows plugin or its offline installer, check the per-user runtime **before**
 loading the settings menu or running setup. Keep the working directory at the
 intended project root. Resolve the helper from the plugin that provided this skill.
 Local and personal skill installations keep their existing interpreter selection.
@@ -20,8 +20,10 @@ Local and personal skill installations keep their existing interpreter selection
 2. For `ready`, use the returned absolute `python` with `-E -s -B` for installed
    helpers, including the menu and follow-up configuration. No activation is
    needed. Keep explicit worker interpreter overrides intact.
-3. For `create` or `update` during setup, explain that RFlow needs to download
+3. For `create` or `update` during setup, explain that RFlow needs to install
    or update its tools once for this Windows user, shared across projects.
+   If `offline` is true, use only bundled packages. Never fetch replacements.
+   Otherwise explain that setup can download packages.
    Show the destination and offer the package list. Ask for approval before
    continuing. Only after approval rerun the same helper with `--apply`.
    Require `ready` before continuing with the original request. If declined or

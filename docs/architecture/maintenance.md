@@ -44,6 +44,20 @@ commit leaves the published version unchanged.
    version offered after refreshing the marketplace. Update an existing
    installation and confirm that project settings and saved work survive.
 
+## Publish the Windows offline ZIP
+
+From the tested release checkout, stage all intended source files and rebuild
+the offline manual. Run `python -B tools/offline/build.py` with internet access
+and current pip, or add `--wheels PATH` for a reviewed local wheel directory.
+The builder resolves Windows x64 binary packages for CPython 3.11–3.14 and
+packages tracked runtime files, the installers and offline guides. Do not
+include project data, local caches, Git or Python.
+
+Inspect the ZIP and its SHA-256 file in `.runtime/tmp/offline/`. Test with
+network access disabled in a disposable user profile. Check discovery, repeat
+installation, conflicting entries and removal. Attach both files to the
+matching GitHub release. Publish the marketplace catalog from the same commit.
+
 ## Refresh or check
 
 From a trusted development checkout with Python dependencies installed, refresh discovery only after skill changes. Refresh documentation after public definitions or editorial notes change.

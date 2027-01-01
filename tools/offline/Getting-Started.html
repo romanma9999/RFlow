@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RFlow | Offline setup for Windows</title>
+<style>
+body {font: 17px/1.55 "Segoe UI",sans-serif; margin: 3rem auto; padding: 0 1.5rem; max-width: 44rem; color:#192f40}
+header {color:#00685c; font-weight:650; border-bottom:2px solid; padding-bottom:.6rem}
+h1 {font-size:2rem;line-height:1.2} h2 {font-size:1.15rem;margin-bottom:0}
+p {margin-top:.4rem} code {font-size:.92em;background:#eef4f5;padding:.1rem .3rem;overflow-wrap:anywhere}
+pre {background:#eef4f5;padding:.65rem;white-space:pre-wrap} a {color:#005d88}
+aside {border-left:4px solid #008371;padding-left:1rem}
+</style>
+<header>RFlow &nbsp; / &nbsp; Windows offline setup</header>
+<h1>Use RFlow in your existing projects</h1>
+<p>You need Git and standard 64-bit Windows Python 3.11–3.14 (x64). Disable the
+marketplace copy first to avoid duplicate skills.</p>
+<h2>1. Install once for your account</h2>
+<p>Extract the entire ZIP. Open PowerShell in the extracted folder and run</p>
+<pre><code>.\Install-RFlow.ps1</code></pre>
+<p>This installs the included tools and registers 22 skills for VS Code and the GitHub Copilot app.
+It works without internet access and leaves your projects alone. Keep the ZIP for removal.</p>
+<h2>2. Open your project</h2>
+<p>Restart your client, open the project folder and start a new Copilot chat.
+Choose <code>rinitrepo</code> from the skill picker. Select your client and
+<b>inherit</b> to use the current model. Review the proposed changes before confirming.</p>
+<h2>3. Check setup and try a task</h2>
+<p>Send these messages separately in chat. The second drafts a task for review.</p>
+<pre><code>rinitrepo doctor</code></pre>
+<pre><code>rcreate Improve the getting started section of the README.</code></pre>
+<p>For another project, repeat step 2. Each project keeps its own settings, prompts and specs.</p>
+<aside>Offline installation covers RFlow. Copilot still needs access to its service and model.
+If your network blocks them, installing these files alone cannot enable chat.</aside>
+<h2>Update or remove</h2>
+<p>To update, close the clients and run the newer installer. To remove RFlow,
+run <code>.\Uninstall-RFlow.ps1</code> from the extracted folder.
+Your project files and the shared Python environment are kept.</p>
+<p><a href="RFlow-Documentation.html">Open the full offline manual</a></p>
+</html>

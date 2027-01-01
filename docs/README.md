@@ -6,7 +6,7 @@
 
 **Already installed?** [Start using RFlow in an existing project](getting-started/existing-project.md).
 
-**Windows** · [Install the RFlow plugin for VS Code and the GitHub Copilot app](getting-started/installation.md#windows-copilot-plugin).
+**Windows** · [Install through the marketplace](getting-started/installation.md#windows-copilot-plugin) · [Install offline](getting-started/installation.md#offline-installation-on-windows)
 
 **New here?** Start with a [read-only walkthrough](getting-started/quickstart.md). For a team adopting RFlow, follow [your first project](getting-started/first-project.md).
 

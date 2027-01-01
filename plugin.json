@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "rflow",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Define engineering tasks, save prompts, manage specifications, plan and verify work with RFlow. Tool workflows require Python 3.11+ and Git.",
   "author": {
     "name": "Roman Malits"

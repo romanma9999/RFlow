@@ -64,8 +64,11 @@ rcreate Address R1 and R3 from this review.
 
 ## Install
 
-**Windows · VS Code and GitHub Copilot app** — Add the marketplace source
-`romanma9999/RFlow#release` and install **rflow**.
+**Windows · VS Code and GitHub Copilot app** — Choose one installation method.
+
+- **Offline** · [Download the Windows ZIP](https://github.com/romanma9999/RFlow/releases/latest) on a connected machine. Transfer it, extract it and open `Getting-Started.html`. [Offline instructions](docs/getting-started/installation.md#offline-installation-on-windows).
+- **Online** · Add the marketplace source `romanma9999/RFlow#release` and install **rflow**.
+
 Already installed? [Set up an existing project in Copilot Chat](docs/getting-started/existing-project.md).
 The [Windows plugin guide](docs/getting-started/installation.md#windows-copilot-plugin)
 covers both clients, Python setup and an alternative for clients that cannot select a branch.

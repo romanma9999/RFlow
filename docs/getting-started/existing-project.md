@@ -11,6 +11,9 @@ rinitrepo
 
 ## 2. Approve first-time setup
 
+**Installed from the offline ZIP?** The installer has already prepared your
+tools. Go straight to step 3. Copilot still needs access to its service.
+
 The first time you run `rinitrepo` on Windows, RFlow checks for Git and
 Python 3.11 or later. If either is missing, install it and try again.
 

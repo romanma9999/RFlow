@@ -97,6 +97,23 @@ class BootstrapTests(unittest.TestCase):
             self.assertEqual("ready", runtime.setup(True)["status"])
             self.assertEqual(2, len(installs))
 
+    def test_offline_install_never_falls_back_to_an_index(self):
+        (self.base / "offline.json").write_text("{}")
+        wheels = self.base / "dependencies"
+        with patch.object(runtime, "ROOT", self.base), patch.object(runtime, "run") as run:
+            with self.assertRaisesRegex(ValueError, "Missing offline"):
+                runtime.setup(True)
+            run.assert_not_called()
+            wheels.mkdir()
+            (wheels / "placeholder.whl").touch()
+            self.assertTrue(runtime.setup()["offline"])
+            run.side_effect = lambda cmd: "install" not in cmd
+            with patch.object(runtime, "check_target"), self.assertRaisesRegex(ValueError, "Offline installation"):
+                runtime.setup(True)
+            install = run.call_args.args[0]
+            self.assertIn("--no-index", install)
+            self.assertEqual(wheels, install[install.index("--find-links") + 1])
+
     def test_ambient_pip_redirects_are_ignored(self):
         with patch.dict(os.environ, PIP_TARGET="project", PYTHONPATH="project", VIRTUAL_ENV="project"), \
                 patch.object(subprocess, "run") as execute:

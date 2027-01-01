@@ -7,6 +7,43 @@ Run tools from the **target project root**. Each project owns its settings,
 generated agents, saved prompts, specs, plans, lessons and execution state.
 A local installation simply places both roots in the same directory.
 
+## Offline installation on Windows
+
+Use the offline ZIP for VS Code and the GitHub Copilot app when the computer
+cannot access GitHub or Python package downloads. Both methods supply the same
+22 skills. Choose one to avoid duplicates.
+
+1. On a connected computer, get the Windows offline ZIP and its SHA-256 file
+   from the [RFlow release](https://github.com/romanma9999/RFlow/releases/latest).
+   Transfer them through your approved channel and compare the ZIP's SHA-256
+   with the published value before extracting.
+2. On the destination computer, check that Git and standard x64 Python
+   3.11–3.14 are available. Close both clients and disable any marketplace
+   copy first. Extract the entire ZIP into a short folder path.
+3. Open `Getting-Started.html` or run the following in PowerShell in that
+   folder. The first command previews the installation. The second installs it.
+
+```powershell
+.\Install-RFlow.ps1 -Preview
+.\Install-RFlow.ps1
+```
+
+4. Restart your client. Open an existing project and choose `rinitrepo` in a
+   new Copilot chat. [Select your settings and try a skill](existing-project.md#3-choose-your-settings).
+
+The installer uses only the included packages. It copies RFlow into
+`%LOCALAPPDATA%\RFlow\offline`, reuses the per-user environment and registers
+personal skills in `%USERPROFILE%\.copilot\skills`. You can disconnect the
+transfer drive afterward. The skills appear in the skill picker. The offline
+installer does not add a marketplace subscription. **Copilot still needs its
+service and model connection.** A fully disconnected client cannot use cloud chat.
+
+To update, close the clients and run the installer from the new ZIP. To remove
+the offline copy, run `.\Uninstall-RFlow.ps1` from the extracted package.
+Project files and the shared environment are kept. If setup reports a conflict,
+back up and review the named files. If script execution is restricted, follow
+your organization's approved software installation process.
+
 ## Windows Copilot plugin
 
 Install **rflow** from **rflow-marketplace**. One plugin supplies all 22 skills.

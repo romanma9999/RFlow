@@ -53,7 +53,11 @@ def setup(apply=False):
     folder, python = runtime_paths()
     check_target(folder, python)
     requirements = REQUIREMENTS.read_text(encoding="utf-8").splitlines()
-    result = {"python": str(python), "requirements": requirements}
+    wheels = ROOT / "dependencies"
+    offline = (ROOT / "offline.json").is_file() or wheels.is_dir()
+    if offline and not (wheels.is_dir() and any(wheels.glob("*.whl"))):
+        raise ValueError("Missing offline packages. Extract the complete RFlow ZIP and retry.")
+    result = {"python": str(python), "requirements": requirements, "offline": offline}
     pip = [python, "-I", "-B", "-m", "pip", "--require-virtualenv",
            "--disable-pip-version-check", "--no-input", "--no-cache-dir"]
     install = [*pip, "install", "--only-binary=:all:", "-r", REQUIREMENTS]
@@ -72,7 +76,10 @@ def setup(apply=False):
         if not run([sys.executable, "-I", "-B", "-m", "venv", folder]):
             raise ValueError(f"Could not create {folder}. Check Python venv support and write access.")
     check_target(folder, python)
-    if not run(install):
+    source = ["--no-index", "--find-links", wheels] if offline else []
+    if not run(install + source):
+        if offline:
+            raise ValueError("Offline installation failed. Check the Python version and extract the complete ZIP.")
         raise ValueError("RFlow package installation failed. Check network access and wheel availability, "
                          "then retry rinitrepo.")
     if not ready():

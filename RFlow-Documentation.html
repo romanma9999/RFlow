@@ -296,6 +296,37 @@ figure details{padding:7px 15px;font-size:13px;color:var(--muted)}
 Run tools from the <strong>target project root</strong>. Each project owns its settings,
 generated agents, saved prompts, specs, plans, lessons and execution state.
 A local installation simply places both roots in the same directory.</p>
+<h2 id="getting-started/installation~offline-installation-on-windows">Offline installation on Windows</h2>
+<p>Use the offline ZIP for VS Code and the GitHub Copilot app when the computer
+cannot access GitHub or Python package downloads. Both methods supply the same
+22 skills. Choose one to avoid duplicates.</p>
+<ol>
+<li>On a connected computer, get the Windows offline ZIP and its SHA-256 file
+from the <a href="https://github.com/romanma9999/RFlow/releases/latest" target="_blank" rel="noopener noreferrer" class="external">RFlow release</a>.
+Transfer them through your approved channel and compare the ZIP's SHA-256
+with the published value before extracting.</li>
+<li>On the destination computer, check that Git and standard x64 Python
+3.11–3.14 are available. Close both clients and disable any marketplace
+copy first. Extract the entire ZIP into a short folder path.</li>
+<li>Open <code>Getting-Started.html</code> or run the following in PowerShell in that
+folder. The first command previews the installation. The second installs it.</li>
+</ol>
+<div class="sample"><div class="bar">POWERSHELL<button data-copy>Copy</button></div><pre tabindex="0"><code>.\Install-RFlow.ps1 -Preview
+.\Install-RFlow.ps1</code></pre></div><ol start="4">
+<li>Restart your client. Open an existing project and choose <code>rinitrepo</code> in a
+new Copilot chat. <a href="#getting-started/existing-project~3-choose-your-settings">Select your settings and try a skill</a>.</li>
+</ol>
+<p>The installer uses only the included packages. It copies RFlow into
+<code>%LOCALAPPDATA%\RFlow\offline</code>, reuses the per-user environment and registers
+personal skills in <code>%USERPROFILE%\.copilot\skills</code>. You can disconnect the
+transfer drive afterward. The skills appear in the skill picker. The offline
+installer does not add a marketplace subscription. <strong>Copilot still needs its
+service and model connection.</strong> A fully disconnected client cannot use cloud chat.</p>
+<p>To update, close the clients and run the installer from the new ZIP. To remove
+the offline copy, run <code>.\Uninstall-RFlow.ps1</code> from the extracted package.
+Project files and the shared environment are kept. If setup reports a conflict,
+back up and review the named files. If script execution is restricted, follow
+your organization's approved software installation process.</p>
 <h2 id="getting-started/installation~windows-copilot-plugin">Windows Copilot plugin</h2>
 <p>Install <strong>rflow</strong> from <strong>rflow-marketplace</strong>. One plugin supplies all 22 skills.
 The client manages the package. You can open another project without copying
@@ -445,6 +476,8 @@ configuration files and project commands before trusting them.</p>
 <p>Open the project folder in VS Code and start a new Copilot Chat in Agent mode.
 Choose <strong>rinitrepo</strong> from the skill picker or send this message in chat.</p>
 <div class="sample"><div class="bar">Prompt<button data-copy>Copy</button></div><pre tabindex="0"><code><b>rinitrepo</b></code></pre></div><h2 id="getting-started/existing-project~2-approve-first-time-setup">2. Approve first-time setup</h2>
+<p><strong>Installed from the offline ZIP?</strong> The installer has already prepared your
+tools. Go straight to step 3. Copilot still needs access to its service.</p>
 <p>The first time you run <code>rinitrepo</code> on Windows, RFlow checks for Git and
 Python 3.11 or later. If either is missing, install it and try again.</p>
 <p>Copilot asks before downloading any tools RFlow needs. Approve to continue.
@@ -4088,6 +4121,17 @@ from a clean checkout in both Windows clients. Verify skill discovery and
 version offered after refreshing the marketplace. Update an existing
 installation and confirm that project settings and saved work survive.</li>
 </ol>
+<h2 id="architecture/maintenance~publish-the-windows-offline-zip">Publish the Windows offline ZIP</h2>
+<p>From the tested release checkout, stage all intended source files and rebuild
+the offline manual. Run <code>python -B tools/offline/build.py</code> with internet access
+and current pip, or add <code>--wheels PATH</code> for a reviewed local wheel directory.
+The builder resolves Windows x64 binary packages for CPython 3.11–3.14 and
+packages tracked runtime files, the installers and offline guides. Do not
+include project data, local caches, Git or Python.</p>
+<p>Inspect the ZIP and its SHA-256 file in <code>.runtime/tmp/offline/</code>. Test with
+network access disabled in a disposable user profile. Check discovery, repeat
+installation, conflicting entries and removal. Attach both files to the
+matching GitHub release. Publish the marketplace catalog from the same commit.</p>
 <h2 id="architecture/maintenance~refresh-or-check">Refresh or check</h2>
 <p>From a trusted development checkout with Python dependencies installed, refresh discovery only after skill changes. Refresh documentation after public definitions or editorial notes change.</p>
 <div class="sample"><div class="bar">Terminal<button data-copy>Copy</button></div><pre tabindex="0"><code>python<span class="hl-w"> </span>-B<span class="hl-w"> </span>.agents/scripts/refresh_skill_discovery.py<span class="hl-w"> </span>refresh
@@ -4378,6 +4422,11 @@ roots or execution settings. Setup does not relocate existing records. See
 legacy defaults and the smaller feature set enabled by new installations.</p>
 </article>
 <article id="changelog" hidden><h1 id="changelog~rflow-changes">RFlow changes</h1>
+<h2 id="changelog~rflow-plugin-120">RFlow plugin 1.2.0</h2>
+<ul>
+<li>Added a <a href="#getting-started/installation~offline-installation-on-windows">Windows offline ZIP</a> with install and uninstall scripts, Python packages and a quick guide.</li>
+<li>Both distribution methods supply the same 22 skills. Offline setup uses the bundled packages and keeps project files in place.</li>
+</ul>
 <h2 id="changelog~rflow-plugin-110">RFlow plugin 1.1.0</h2>
 <ul>
 <li>Run <code>rinitrepo</code> to set up RFlow tools once per Windows user. Copilot asks before installing or updating them and reuses them across projects.</li>
@@ -4411,7 +4460,7 @@ legacy defaults and the smaller feature set enabled by new installations.</p>
 <p><a href="#getting-started/quickstart">First task</a> · <a href="#getting-started/installation">Installation</a> · <a href="#troubleshooting">Fix a problem</a> · <a href="#repository">Back to the repository</a></p>
 <p><strong>Read offline</strong> · Open <code>RFlow-Documentation.html</code> from the repository root. You can move this single file anywhere. Press Ctrl+K or Cmd+K to search, expand flowcharts for detail, and use the printer icon to save a page as PDF.</p>
 <p><strong>Already installed?</strong> <a href="#getting-started/existing-project">Start using RFlow in an existing project</a>.</p>
-<p><strong>Windows</strong> · <a href="#getting-started/installation~windows-copilot-plugin">Install the RFlow plugin for VS Code and the GitHub Copilot app</a>.</p>
+<p><strong>Windows</strong> · <a href="#getting-started/installation~windows-copilot-plugin">Install through the marketplace</a> · <a href="#getting-started/installation~offline-installation-on-windows">Install offline</a></p>
 <p><strong>New here?</strong> Start with a <a href="#getting-started/quickstart">read-only walkthrough</a>. For a team adopting RFlow, follow <a href="#getting-started/first-project">your first project</a>.</p>
 <h2 id="README~work-on-a-project">Work on a project</h2>
 <table>
@@ -4547,9 +4596,12 @@ legacy defaults and the smaller feature set enabled by new installations.</p>
 <h2 id="repository~choose-how-specifications-are-managed">Choose how specifications are managed</h2>
 <p><a href="#guides/specification-management">Pure RFlow</a> uses ordinary Markdown. <a href="#integrations/speckit">Managed projects</a> use Spec Kit sources and a reviewed library.</p>
 <h2 id="repository~install">Install</h2>
-<p><strong>Windows · VS Code and GitHub Copilot app</strong> — Add the marketplace source
-<code>romanma9999/RFlow#release</code> and install <strong>rflow</strong>.
-Already installed? <a href="#getting-started/existing-project">Set up an existing project in Copilot Chat</a>.
+<p><strong>Windows · VS Code and GitHub Copilot app</strong> — Choose one installation method.</p>
+<ul>
+<li><strong>Offline</strong> · <a href="https://github.com/romanma9999/RFlow/releases/latest" target="_blank" rel="noopener noreferrer" class="external">Download the Windows ZIP</a> on a connected machine. Transfer it, extract it and open <code>Getting-Started.html</code>. <a href="#getting-started/installation~offline-installation-on-windows">Offline instructions</a>.</li>
+<li><strong>Online</strong> · Add the marketplace source <code>romanma9999/RFlow#release</code> and install <strong>rflow</strong>.</li>
+</ul>
+<p>Already installed? <a href="#getting-started/existing-project">Set up an existing project in Copilot Chat</a>.
 The <a href="#getting-started/installation~windows-copilot-plugin">Windows plugin guide</a>
 covers both clients, Python setup and an alternative for clients that cannot select a branch.
 All 22 skills use the active project's settings, saved prompts, specs and run data.</p>
@@ -5865,7 +5917,7 @@ Never return an executable Prompt. Suggest <code>rclarify</code> for gaps, optio
 </article>
 <article id="appendix/.agents/skills/rinitrepo/SKILL.md" hidden><h1 id="appendix/.agents/skills/rinitrepo/SKILL.md~rinitrepo">rinitrepo</h1>
 <h2 id="appendix/.agents/skills/rinitrepo/SKILL.md~windows-copilot-plugin">Windows Copilot plugin</h2>
-<p>When invoked through the Windows plugin, check the per-user runtime <strong>before</strong>
+<p>When invoked through the Windows plugin or its offline installer, check the per-user runtime <strong>before</strong>
 loading the settings menu or running setup. Keep the working directory at the
 intended project root. Resolve the helper from the plugin that provided this skill.
 Local and personal skill installations keep their existing interpreter selection.</p>
@@ -5877,8 +5929,10 @@ the prerequisite and stop setup. Never install Python or Git yourself.</li>
 <li>For <code>ready</code>, use the returned absolute <code>python</code> with <code>-E -s -B</code> for installed
 helpers, including the menu and follow-up configuration. No activation is
 needed. Keep explicit worker interpreter overrides intact.</li>
-<li>For <code>create</code> or <code>update</code> during setup, explain that RFlow needs to download
+<li>For <code>create</code> or <code>update</code> during setup, explain that RFlow needs to install
 or update its tools once for this Windows user, shared across projects.
+If <code>offline</code> is true, use only bundled packages. Never fetch replacements.
+Otherwise explain that setup can download packages.
 Show the destination and offer the package list. Ask for approval before
 continuing. Only after approval rerun the same helper with <code>--apply</code>.
 Require <code>ready</code> before continuing with the original request. If declined or
