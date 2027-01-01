@@ -7,9 +7,100 @@ Run tools from the **target project root**. Each project owns its settings,
 generated agents, saved prompts, specs, plans, lessons and execution state.
 A local installation simply places both roots in the same directory.
 
+## Windows Copilot plugin
+
+Install **rflow** from **rflow-marketplace**. One plugin supplies all 22 skills.
+The client manages the package. You can open another project without copying
+RFlow into it. Check each client separately.
+
+**Marketplace source** for this branch
+
+```
+romanma9999/RFlow#codex/rflow-engineering-library
+```
+
+The branch suffix matters. A bare repository URL selects the default branch,
+which does not contain this catalog. Review the publisher, plugin and requested
+permissions before confirming. Your organization may restrict plugin sources.
+
+### VS Code
+
+1. Open **Agent Customizations** and select the Copilot harness.
+2. Open the plugin marketplace settings, choose **Add Marketplace** and enter
+   the source above. You can also add it to `chat.plugins.marketplaces` in
+   user settings, keeping your existing sources.
+3. In **Browse** (or **Plugins → Browse Marketplace**), find **rflow**,
+   install it and enable it globally where offered.
+
+If the picker cannot resolve the branch, use **Install Plugin from Source**
+and select the root folder of a clean checkout of this branch containing
+`plugin.json`. See [VS Code plugin installation](https://code.visualstudio.com/docs/agent-customization/agent-plugins)
+and [supported source formats](https://code.visualstudio.com/docs/agents/reference/agent-plugin-reference#_marketplace-source-formats).
+
+### GitHub Copilot app
+
+1. Open **Customize** in the sidebar. Select marketplace settings beside the
+   marketplace dropdown and add the GitHub source above if it is not listed.
+2. Select **rflow-marketplace**, find **rflow** in **Browse** and choose
+   **Install**. Check that it is enabled under **Installed**.
+
+[GitHub's app guide](https://docs.github.com/en/copilot/how-tos/github-copilot-app/customize-github-copilot-app)
+documents repository and Git URL sources. Branch selectors can vary by client
+version. If the app rejects the source or loads the default branch, use the
+[personal installer](#personal-installation-for-github-copilot) from this branch
+instead. Use only one discovery method per client.
+
+### Verify and set up tools
+
+Open a project other than RFlow in a fresh session. Select `rcreate` from the
+skill picker and try the [first task](quickstart.md). Drafting prompts works
+without Python. Installing the plugin does not install Git, Python or packages.
+
+For setup and execution use Git and a trusted Python 3.11+ interpreter with
+the bundled `requirements.txt`. To create an isolated environment once on
+Windows, ask Copilot for the absolute path of the installed RFlow `plugin.json`.
+Review the requirements beside it. In PowerShell, substitute that folder below.
+
+```powershell
+$plugin = 'C:\path\to\installed\rflow'
+$venv = Join-Path $env:LOCALAPPDATA 'RFlow\venv'
+py -3 -m venv $venv
+& "$venv\Scripts\python.exe" -m pip install -r "$plugin\requirements.txt"
+```
+
+The plugin instructions tell Copilot where to find this interpreter. Keep
+your working directory at the project root. Run `rinitrepo` there to select
+`vscode-copilot` or `copilot-desktop`, then use `rinitrepo doctor`. Each checkout
+has one active selection. Use `rconfigrepo` to change it. A project with
+`paths.prompts` set to `briefs` saves finalized prompts under its own `briefs/`.
+Optional native Spec Kit tooling still requires [separate setup](../integrations/speckit.md).
+Running benchmark cases against Git revisions requires an RFlow Git checkout.
+
+### Switch, update or remove
+
+- Coming from the personal installer, move only its generated skill folders
+  from `%USERPROFILE%\.copilot\skills` to a backup outside all skill directories.
+  Look for the `RFlow personal skill` footer in each `SKILL.md`. Preserve custom
+  edits and unrelated skills. For projects with a local copy, disable the
+  duplicate plugin where the client allows it.
+- Refresh the marketplace and use the client's plugin update control when
+  available. Recheck dependencies after upgrades. Run `rinitrepo doctor` in
+  each configured project and reconcile stale profiles with `rinitrepo update`.
+- Disable or uninstall **rflow** in the client. Removing the plugin leaves
+  project files, the separate Python environment and any backup intact.
+  Remove the marketplace separately if you no longer need the catalog.
+
 ## Personal installation for GitHub Copilot
 
-Keep a trusted RFlow checkout in a stable location. From that checkout run
+Use this alternative if the plugin is unavailable. Keep a trusted RFlow checkout
+in a stable location. To get the marketplace branch on Windows, run the following
+in PowerShell, then change to the RFlow directory.
+
+```powershell
+git clone --branch codex/rflow-engineering-library https://github.com/romanma9999/RFlow.git
+```
+
+From that checkout run
 these commands once with Python 3.11+ (on Windows use `py -3` for `python`).
 
 ```sh

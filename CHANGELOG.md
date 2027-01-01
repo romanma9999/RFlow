@@ -1,5 +1,10 @@
 # RFlow changes
 
+## RFlow plugin 1.0.0
+
+- Added the [Windows Copilot plugin](docs/getting-started/installation.md#windows-copilot-plugin) with all 22 skills in one GitHub-hosted marketplace.
+- Fixed the argument hint in `file-delivery-guard` so Copilot recognizes it as text.
+
 ## Offline manual
 
 - Added `RFlow-Documentation.html` with local search, expandable flowcharts, sortable references, themes and printing. The [maintenance guide](docs/architecture/maintenance.md#build-the-offline-manual) covers regeneration and checks.

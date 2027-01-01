@@ -50,7 +50,9 @@ class DocumentationTests(unittest.TestCase):
         for name in (".agents", ".codex", "docs"):
             shutil.copytree(ROOT / name, self.root / name, ignore=shutil.ignore_patterns(
                 "__pycache__", "rflow-local-*", "_rflow_env", "python-runtime.json"))
-        for name in ("README.md", "AGENTS.md", "CHANGELOG.md", "requirements.txt"):
+        (self.root / ".github/plugin").mkdir(parents=True)
+        for name in ("README.md", "AGENTS.md", "CHANGELOG.md", "requirements.txt",
+                     "plugin.json", ".github/plugin/marketplace.json"):
             shutil.copyfile(ROOT / name, self.root / name)
         (self.root / "rflow.local.yml").write_text("version: 2\npaths: {prompts: private-marker}\n")
         env = dict(os.environ, RFLOW_PLATFORM="invalid", RFLOW_PYTHON="invalid")

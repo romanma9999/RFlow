@@ -64,10 +64,14 @@ rcreate Address R1 and R3 from this review.
 
 ## Install
 
-For all projects, run `python -B .agents/scripts/install_skills.py` once from a stable RFlow checkout.
-This registers personal skills for VS Code and the GitHub Copilot app. Each project keeps its own settings, saved prompts, specs and run data.
+**Windows · VS Code and GitHub Copilot app** — Add the marketplace source
+`romanma9999/RFlow#codex/rflow-engineering-library` and install **rflow**.
+The [Windows plugin guide](docs/getting-started/installation.md#windows-copilot-plugin)
+covers both clients, Python setup and an alternative for clients that cannot select a branch.
+All 22 skills use the active project's settings, saved prompts, specs and run data.
 
-See the [installation guide](docs/getting-started/installation.md) for personal and project installations. To finish setup in a prepared checkout, run the following in a terminal.
+For a [project installation](docs/getting-started/installation.md#project-installation),
+run the following in a terminal after copying the required files.
 
 ```sh
 python -B .agents/scripts/rinitrepo.py menu
@@ -86,6 +90,7 @@ Check host capabilities with `rinitrepo doctor`. [Understand what a verdict prov
 In a trusted development checkout, refresh discovery after skill changes and regenerate references after changing their sources. Run checks from the repository root. The regression suite needs Git, local processes and loopback sockets.
 
 ```sh
+python -B .agents/scripts/build_plugin.py check
 python -B .agents/scripts/refresh_documentation.py check
 python -B .agents/scripts/check_standalone.py
 python -B .agents/skills/_rflow_shared/scripts/validate_flowspec_workflow.py

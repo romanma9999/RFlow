@@ -15,18 +15,38 @@
 
 For runtime changes, use the [execution API](../../.agents/skills/_rflow_shared/scripts/execution_runtime.py). The [runtime package](../../.agents/skills/_rflow_shared/scripts/rflow_runtime/) keeps checks in `evidence.py`, judge results in `verdicts.py` and saved run validation in `runs.py`. Keep dependencies one-way. Test failures and recovery as well as success.
 
+## Release the Copilot plugin
+
+The repository root is both the marketplace source and the plugin directory.
+The [Agent Plugins 1.0 manifest](../../plugin.json) owns the plugin version.
+The [generator](../../.agents/scripts/build_plugin.py) derives the
+[catalog](../../.github/plugin/marketplace.json) and the `skills/*/SKILL.md`
+entries from the manifest and skill discovery metadata. Each entry links to
+its original instructions under `.agents/skills/` using a package-relative path.
+Keep the entire tree together. No machine paths, symlinks or install hooks are required.
+
+For a release, update the major.minor.patch version in `plugin.json`, refresh
+and check below. Review and commit the generated catalog and skill entries
+with their sources. Review unexpected obsolete entries before removing them.
+Keep the plugin and marketplace names stable. Test [installation](../getting-started/installation.md#windows-copilot-plugin)
+from a clean checkout in both Windows clients, then verify discovery and
+`rinitrepo doctor` in an unrelated project. Use the branch-qualified marketplace
+source while the catalog lives on the engineering library branch.
+
 ## Refresh or check
 
 From a trusted development checkout with Python dependencies installed, refresh discovery only after skill changes. Refresh documentation after public definitions or editorial notes change.
 
 ```sh
 python -B .agents/scripts/refresh_skill_discovery.py refresh
+python -B .agents/scripts/build_plugin.py refresh
 python -B .agents/scripts/refresh_documentation.py refresh
 ```
 
 Commit the generated `skills.md`, `flags.md`, `settings.md` and `models.md` under `docs/reference/`. Review changes to required inputs, writes, defaults and approval boundaries.
 
 ```sh
+python -B .agents/scripts/build_plugin.py check
 python -B .agents/scripts/refresh_documentation.py check
 python -B .agents/scripts/check_standalone.py
 python -B .agents/skills/_rflow_shared/scripts/run_rflow_tests.py

@@ -1,7 +1,7 @@
 ---
 name: file-delivery-guard
 description: Use this skill when the user asks to create, generate, package, export, save, zip, or prepare a file for download. Save the final artifact in a predictable final location, verify it exists and is non-empty before replying, and tell the user the exact path or download link. In VS Code workspace environments, save inside the workspace and report the exact relative path.
-argument-hint: [file request]
+argument-hint: "[file request]"
 ---
 
 # File Delivery Guard

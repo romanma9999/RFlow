@@ -42,6 +42,68 @@ class PortableTests(unittest.TestCase):
             [sys.executable, "-B", str(ROOT / ".agents/scripts/rinitrepo.py"), *args],
             cwd=self.repo, text=True))
 
+    @unittest.skipUnless((ROOT / "plugin.json").is_file(), "Plugin distribution only")
+    def test_marketplace_installs_one_portable_plugin(self):
+        subprocess.run([sys.executable, "-B", str(ROOT / ".agents/scripts/build_plugin.py"), "check"],
+                       cwd=self.repo, check=True)
+        catalog = json.loads((ROOT / ".github/plugin/marketplace.json").read_text())
+        self.assertEqual("rflow-marketplace", catalog["name"])
+        item, = catalog["plugins"]
+        self.assertEqual("./", item["source"])
+        install = self.repo / "Plugin Cache" / item["name"]
+        for name in ("skills", ".agents"):
+            shutil.copytree(ROOT / item["source"] / name, install / name,
+                            ignore=shutil.ignore_patterns("__pycache__", "_rflow_env"))
+        for name in ("plugin.json", "requirements.txt"):
+            shutil.copyfile(ROOT / name, install / name)
+        plugin = json.loads((install / "plugin.json").read_text())
+        self.assertEqual("https://agent-plugins.org/schemas/1.0.0/plugin.schema.json", plugin["$schema"])
+        self.assertEqual("rflow", plugin["name"])
+        for key in ("name", "version", "description"):
+            self.assertEqual(plugin[key], item[key])
+        skills = json.loads((install / ".agents/skill_discovery_manifest.json").read_text())["skills"]
+        entries = list((install / "skills").glob("*/SKILL.md"))
+        self.assertEqual({skill["name"] for skill in skills}, {p.parent.name for p in entries})
+        for path in entries:
+            _, header, body = path.read_text().split("---", 2)
+            fields = yaml.safe_load(header)
+            self.assertEqual(path.parent.name, fields["name"])
+            self.assertIsInstance(fields["description"], str)
+            self.assertIsInstance(fields.get("argument-hint", ""), str)
+            link = body.split("](", 1)[1].split(")", 1)[0]
+            target = (path.parent / link).resolve(strict=True)
+            self.assertEqual(install / ".agents/skills" / path.parent.name / "SKILL.md", target)
+            self.assertNotIn(ROOT.as_posix(), body)
+
+        self.write("rflow.yml", "version: 2\npaths: {prompts: drafts}\n")
+        for host in ("vscode-copilot", "copilot-desktop"):
+            setup = [sys.executable, "-B", str(install / ".agents/scripts/rinitrepo.py")]
+            subprocess.check_output([*setup, "use", host, "--profile", "inherit"], cwd=self.repo)
+            self.assertEqual("present", json.loads(subprocess.check_output(
+                [*setup, "doctor"], cwd=self.repo))["installation"])
+            config = json.loads(subprocess.check_output([*setup, "show"], cwd=self.repo))
+            self.assertEqual(host, config["configuration"])
+            self.assertEqual("drafts", config["paths"]["prompts"])
+        self.assertFalse((install / "rflow.local.yml").exists())
+        self.assertFalse((self.repo / ".agents/skills").exists())
+
+    def test_marketplace_refresh_and_conflicts(self):
+        shutil.copytree(ROOT / ".agents", self.repo / ".agents",
+                        ignore=shutil.ignore_patterns("tests", "__pycache__", "_rflow_env"))
+        self.write("plugin.json", json.dumps({
+            "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+            "name": "rflow", "version": "1.2.3", "description": "Test", "author": {"name": "Test"}}))
+        cmd = [sys.executable, "-B", ".agents/scripts/build_plugin.py"]
+        subprocess.check_output([*cmd, "refresh"], cwd=self.repo)
+        self.write("skills/rplan/SKILL.md", "unmanaged")
+        for action in ("check", "refresh"):
+            result = subprocess.run([*cmd, action], cwd=self.repo, capture_output=True, text=True)
+            self.assertNotEqual(0, result.returncode)
+            self.assertIn("unmanaged", result.stderr)
+        self.assertEqual("unmanaged", (self.repo / "skills/rplan/SKILL.md").read_text())
+        self.write("plugin.json", '{"name":"invalid"}')
+        self.assertNotEqual(0, subprocess.run([*cmd, "refresh"], cwd=self.repo, capture_output=True).returncode)
+
     def test_personal_install_preview_collisions_and_refresh(self):
         target = self.repo / "personal skills"
         command = [sys.executable, "-B", str(ROOT / ".agents/scripts/install_skills.py"),

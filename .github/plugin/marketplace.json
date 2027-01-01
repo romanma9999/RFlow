@@ -1,0 +1,14 @@
+{
+  "name": "rflow-marketplace",
+  "owner": {
+    "name": "Roman Malits"
+  },
+  "plugins": [
+    {
+      "name": "rflow",
+      "description": "Define engineering tasks, save prompts, manage specifications, plan and verify work with RFlow. Tool workflows require Python 3.11+ and Git.",
+      "version": "1.0.0",
+      "source": "./"
+    }
+  ]
+}
