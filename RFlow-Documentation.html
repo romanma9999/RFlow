@@ -300,9 +300,10 @@ A local installation simply places both roots in the same directory.</p>
 <p>Install <strong>rflow</strong> from <strong>rflow-marketplace</strong>. One plugin supplies all 22 skills.
 The client manages the package. You can open another project without copying
 RFlow into it. Check each client separately.</p>
-<p><strong>Marketplace source</strong> for this branch</p>
-<div class="sample"><div class="bar">Example<button data-copy>Copy</button></div><pre tabindex="0"><code>romanma9999/RFlow#codex/rflow-engineering-library</code></pre></div><p>The branch suffix matters. A bare repository URL selects the default branch,
-which does not contain this catalog. Review the publisher, plugin and requested
+<p><strong>Marketplace source</strong></p>
+<div class="sample"><div class="bar">Example<button data-copy>Copy</button></div><pre tabindex="0"><code>romanma9999/RFlow#release</code></pre></div><p>Keep the <code>#release</code> suffix. Both the catalog and the plugin come from the same
+commit on the <a href="https://github.com/romanma9999/RFlow/tree/release" target="_blank" rel="noopener noreferrer" class="external">release branch</a>.
+A bare repository URL selects the default branch. Review the publisher, plugin and requested
 permissions before confirming. Your organization may restrict plugin sources.</p>
 <h3 id="getting-started/installation~vs-code">VS Code</h3>
 <ol>
@@ -314,7 +315,7 @@ user settings, keeping your existing sources.</li>
 install it and enable it globally where offered.</li>
 </ol>
 <p>If the picker cannot resolve the branch, use <strong>Install Plugin from Source</strong>
-and select the root folder of a clean checkout of this branch containing
+and select the root folder of a clean checkout of <code>release</code> containing
 <code>plugin.json</code>. See <a href="https://code.visualstudio.com/docs/agent-customization/agent-plugins" target="_blank" rel="noopener noreferrer" class="external">VS Code plugin installation</a>
 and <a href="https://code.visualstudio.com/docs/agents/reference/agent-plugin-reference#_marketplace-source-formats" target="_blank" rel="noopener noreferrer" class="external">supported source formats</a>.</p>
 <h3 id="getting-started/installation~github-copilot-app">GitHub Copilot app</h3>
@@ -327,7 +328,7 @@ marketplace dropdown and add the GitHub source above if it is not listed.</li>
 <p><a href="https://docs.github.com/en/copilot/how-tos/github-copilot-app/customize-github-copilot-app" target="_blank" rel="noopener noreferrer" class="external">GitHub's app guide</a>
 documents repository and Git URL sources. Branch selectors can vary by client
 version. If the app rejects the source or loads the default branch, use the
-<a href="#getting-started/installation~personal-installation-for-github-copilot">personal installer</a> from this branch
+<a href="#getting-started/installation~personal-installation-for-github-copilot">personal installer</a> from <code>release</code>
 instead. Use only one discovery method per client.</p>
 <h3 id="getting-started/installation~verify-and-set-up-tools">Verify and set up tools</h3>
 <p>Open a project other than RFlow in a fresh session. Select <code>rcreate</code> from the
@@ -354,6 +355,8 @@ from <code>%USERPROFILE%\.copilot\skills</code> to a backup outside all skill di
 Look for the <code>RFlow personal skill</code> footer in each <code>SKILL.md</code>. Preserve custom
 edits and unrelated skills. For projects with a local copy, disable the
 duplicate plugin where the client allows it.</li>
+<li>If you added a development branch, uninstall its plugin and remove its
+marketplace before adding <code>romanma9999/RFlow#release</code>.</li>
 <li>Refresh the marketplace and use the client's plugin update control when
 available. Recheck dependencies after upgrades. Run <code>rinitrepo doctor</code> in
 each configured project and reconcile stale profiles with <code>rinitrepo update</code>.</li>
@@ -363,9 +366,9 @@ Remove the marketplace separately if you no longer need the catalog.</li>
 </ul>
 <h2 id="getting-started/installation~personal-installation-for-github-copilot">Personal installation for GitHub Copilot</h2>
 <p>Use this alternative if the plugin is unavailable. Keep a trusted RFlow checkout
-in a stable location. To get the marketplace branch on Windows, run the following
+in a stable location. To get the release branch on Windows, run the following
 in PowerShell, then change to the RFlow directory.</p>
-<div class="sample"><div class="bar">POWERSHELL<button data-copy>Copy</button></div><pre tabindex="0"><code>git clone --branch codex/rflow-engineering-library https://github.com/romanma9999/RFlow.git</code></pre></div><p>From that checkout run
+<div class="sample"><div class="bar">POWERSHELL<button data-copy>Copy</button></div><pre tabindex="0"><code>git clone --branch release https://github.com/romanma9999/RFlow.git</code></pre></div><p>From that checkout run
 these commands once with Python 3.11+ (on Windows use <code>py -3</code> for <code>python</code>).</p>
 <div class="sample"><div class="bar">Terminal<button data-copy>Copy</button></div><pre tabindex="0"><code>python<span class="hl-w"> </span>-B<span class="hl-w"> </span>.agents/scripts/install_skills.py<span class="hl-w"> </span>--dry-run
 python<span class="hl-w"> </span>-B<span class="hl-w"> </span>.agents/scripts/install_skills.py</code></pre></div><p>This registers all 22 skills under <code>~/.copilot/skills/</code>, the personal directory
@@ -4048,13 +4051,25 @@ The <a href="#source/.agents/scripts/build_plugin.py" class="source" title="Show
 entries from the manifest and skill discovery metadata. Each entry links to
 its original instructions under <code>.agents/skills/</code> using a package-relative path.
 Keep the entire tree together. No machine paths, symlinks or install hooks are required.</p>
-<p>For a release, update the major.minor.patch version in <code>plugin.json</code>, refresh
-and check below. Review and commit the generated catalog and skill entries
-with their sources. Review unexpected obsolete entries before removing them.
-Keep the plugin and marketplace names stable. Test <a href="#getting-started/installation~windows-copilot-plugin">installation</a>
-from a clean checkout in both Windows clients, then verify discovery and
-<code>rinitrepo doctor</code> in an unrelated project. Use the branch-qualified marketplace
-source while the catalog lives on the engineering library branch.</p>
+<p>Use <code>codex/rflow-engineering-library</code> for development. The marketplace source
+<code>romanma9999/RFlow#release</code> follows the tip of <code>release</code>. The catalog's relative
+<code>./</code> source loads the plugin from the same checkout. Pushing a development
+commit leaves the published version unchanged.</p>
+<ol>
+<li>Start from an up-to-date local <code>release</code> branch. Bring in only the reviewed
+changes for this version. Keep the plugin and marketplace names stable.</li>
+<li>Increase the major.minor.patch version in <code>plugin.json</code> and update the
+changelog. Run the refresh commands below. The plugin generator copies the
+version into the catalog. Review obsolete entries before removing them.</li>
+<li>Rebuild the offline manual if its sources changed. Run the checks below and
+commit the release on <code>release</code>, including generated files and their sources.</li>
+<li>Test <a href="#getting-started/installation~windows-copilot-plugin">installation</a>
+from a clean checkout in both Windows clients. Verify skill discovery and
+<code>rinitrepo doctor</code> in an unrelated project.</li>
+<li>Publish with <code>git push origin release</code>. Verify the remote commit and the
+version offered after refreshing the marketplace. Update an existing
+installation and confirm that project settings and saved work survive.</li>
+</ol>
 <h2 id="architecture/maintenance~refresh-or-check">Refresh or check</h2>
 <p>From a trusted development checkout with Python dependencies installed, refresh discovery only after skill changes. Refresh documentation after public definitions or editorial notes change.</p>
 <div class="sample"><div class="bar">Terminal<button data-copy>Copy</button></div><pre tabindex="0"><code>python<span class="hl-w"> </span>-B<span class="hl-w"> </span>.agents/scripts/refresh_skill_discovery.py<span class="hl-w"> </span>refresh
@@ -4101,7 +4116,7 @@ python<span class="hl-w"> </span>tools/manual/test_browser.py</code></pre></div>
 <tbody>
 <tr>
 <td>The marketplace is empty</td>
-<td>Check the client supports branch selection and the source includes <code>#codex/rflow-engineering-library</code>.</td>
+<td>Check the client supports branch selection and the source is <code>romanma9999/RFlow#release</code>.</td>
 <td>Follow the <a href="#getting-started/installation~windows-copilot-plugin">Windows plugin guide</a> for installation alternatives.</td>
 </tr>
 <tr>
@@ -4504,7 +4519,7 @@ legacy defaults and the smaller feature set enabled by new installations.</p>
 <p><a href="#guides/specification-management">Pure RFlow</a> uses ordinary Markdown. <a href="#integrations/speckit">Managed projects</a> use Spec Kit sources and a reviewed library.</p>
 <h2 id="repository~install">Install</h2>
 <p><strong>Windows · VS Code and GitHub Copilot app</strong> — Add the marketplace source
-<code>romanma9999/RFlow#codex/rflow-engineering-library</code> and install <strong>rflow</strong>.
+<code>romanma9999/RFlow#release</code> and install <strong>rflow</strong>.
 The <a href="#getting-started/installation~windows-copilot-plugin">Windows plugin guide</a>
 covers both clients, Python setup and an alternative for clients that cannot select a branch.
 All 22 skills use the active project's settings, saved prompts, specs and run data.</p>

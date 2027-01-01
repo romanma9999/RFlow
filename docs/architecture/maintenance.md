@@ -25,13 +25,24 @@ entries from the manifest and skill discovery metadata. Each entry links to
 its original instructions under `.agents/skills/` using a package-relative path.
 Keep the entire tree together. No machine paths, symlinks or install hooks are required.
 
-For a release, update the major.minor.patch version in `plugin.json`, refresh
-and check below. Review and commit the generated catalog and skill entries
-with their sources. Review unexpected obsolete entries before removing them.
-Keep the plugin and marketplace names stable. Test [installation](../getting-started/installation.md#windows-copilot-plugin)
-from a clean checkout in both Windows clients, then verify discovery and
-`rinitrepo doctor` in an unrelated project. Use the branch-qualified marketplace
-source while the catalog lives on the engineering library branch.
+Use `codex/rflow-engineering-library` for development. The marketplace source
+`romanma9999/RFlow#release` follows the tip of `release`. The catalog's relative
+`./` source loads the plugin from the same checkout. Pushing a development
+commit leaves the published version unchanged.
+
+1. Start from an up-to-date local `release` branch. Bring in only the reviewed
+   changes for this version. Keep the plugin and marketplace names stable.
+2. Increase the major.minor.patch version in `plugin.json` and update the
+   changelog. Run the refresh commands below. The plugin generator copies the
+   version into the catalog. Review obsolete entries before removing them.
+3. Rebuild the offline manual if its sources changed. Run the checks below and
+   commit the release on `release`, including generated files and their sources.
+4. Test [installation](../getting-started/installation.md#windows-copilot-plugin)
+   from a clean checkout in both Windows clients. Verify skill discovery and
+   `rinitrepo doctor` in an unrelated project.
+5. Publish with `git push origin release`. Verify the remote commit and the
+   version offered after refreshing the marketplace. Update an existing
+   installation and confirm that project settings and saved work survive.
 
 ## Refresh or check
 

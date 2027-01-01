@@ -6,7 +6,7 @@ Start with the smallest read-only check that can identify the problem. Preserve 
 
 | Symptom | Check | Resolution |
 | --- | --- | --- |
-| The marketplace is empty | Check the client supports branch selection and the source includes `#codex/rflow-engineering-library`. | Follow the [Windows plugin guide](getting-started/installation.md#windows-copilot-plugin) for installation alternatives. |
+| The marketplace is empty | Check the client supports branch selection and the source is `romanma9999/RFlow#release`. | Follow the [Windows plugin guide](getting-started/installation.md#windows-copilot-plugin) for installation alternatives. |
 | A skill appears twice | Check for a plugin, personal entries and a repository copy. | Keep one source enabled. [Back up old entries](getting-started/installation.md#switch-update-or-remove) before switching. |
 | The assistant treats a skill as ordinary text | Confirm the skill appears in the [manifest](../.agents/skill_discovery_manifest.json) and the host can read its folder. | Follow [installation](getting-started/installation.md) and refresh discovery after copying skills. |
 | Only numbered choices appear in chat | Check whether the host exposes a native picker. | Run the [keyboard menu](configuration/interactive-menus.md) in your own terminal. For missing prompt_toolkit, refresh Python dependencies. |

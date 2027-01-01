@@ -13,14 +13,15 @@ Install **rflow** from **rflow-marketplace**. One plugin supplies all 22 skills.
 The client manages the package. You can open another project without copying
 RFlow into it. Check each client separately.
 
-**Marketplace source** for this branch
+**Marketplace source**
 
 ```
-romanma9999/RFlow#codex/rflow-engineering-library
+romanma9999/RFlow#release
 ```
 
-The branch suffix matters. A bare repository URL selects the default branch,
-which does not contain this catalog. Review the publisher, plugin and requested
+Keep the `#release` suffix. Both the catalog and the plugin come from the same
+commit on the [release branch](https://github.com/romanma9999/RFlow/tree/release).
+A bare repository URL selects the default branch. Review the publisher, plugin and requested
 permissions before confirming. Your organization may restrict plugin sources.
 
 ### VS Code
@@ -33,7 +34,7 @@ permissions before confirming. Your organization may restrict plugin sources.
    install it and enable it globally where offered.
 
 If the picker cannot resolve the branch, use **Install Plugin from Source**
-and select the root folder of a clean checkout of this branch containing
+and select the root folder of a clean checkout of `release` containing
 `plugin.json`. See [VS Code plugin installation](https://code.visualstudio.com/docs/agent-customization/agent-plugins)
 and [supported source formats](https://code.visualstudio.com/docs/agents/reference/agent-plugin-reference#_marketplace-source-formats).
 
@@ -47,7 +48,7 @@ and [supported source formats](https://code.visualstudio.com/docs/agents/referen
 [GitHub's app guide](https://docs.github.com/en/copilot/how-tos/github-copilot-app/customize-github-copilot-app)
 documents repository and Git URL sources. Branch selectors can vary by client
 version. If the app rejects the source or loads the default branch, use the
-[personal installer](#personal-installation-for-github-copilot) from this branch
+[personal installer](#personal-installation-for-github-copilot) from `release`
 instead. Use only one discovery method per client.
 
 ### Verify and set up tools
@@ -83,6 +84,8 @@ Running benchmark cases against Git revisions requires an RFlow Git checkout.
   Look for the `RFlow personal skill` footer in each `SKILL.md`. Preserve custom
   edits and unrelated skills. For projects with a local copy, disable the
   duplicate plugin where the client allows it.
+- If you added a development branch, uninstall its plugin and remove its
+  marketplace before adding `romanma9999/RFlow#release`.
 - Refresh the marketplace and use the client's plugin update control when
   available. Recheck dependencies after upgrades. Run `rinitrepo doctor` in
   each configured project and reconcile stale profiles with `rinitrepo update`.
@@ -93,11 +96,11 @@ Running benchmark cases against Git revisions requires an RFlow Git checkout.
 ## Personal installation for GitHub Copilot
 
 Use this alternative if the plugin is unavailable. Keep a trusted RFlow checkout
-in a stable location. To get the marketplace branch on Windows, run the following
+in a stable location. To get the release branch on Windows, run the following
 in PowerShell, then change to the RFlow directory.
 
 ```powershell
-git clone --branch codex/rflow-engineering-library https://github.com/romanma9999/RFlow.git
+git clone --branch release https://github.com/romanma9999/RFlow.git
 ```
 
 From that checkout run
