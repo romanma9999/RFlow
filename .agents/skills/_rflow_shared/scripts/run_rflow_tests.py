@@ -61,6 +61,7 @@ TEST_PATHS = {
     "rplan_independence": ".agents/skills/rplan/tests/test_independence_architecture.py",
     "rplan_lifecycle": ".agents/skills/rplan/tests/test_lifecycle_planning_contract.py",
     "rstate": ".agents/skills/rstate/tests/test_state_semantics.py",
+    "dashboard": ".agents/skills/rstate/tests/test_dashboard.py",
 }
 
 GENERIC_SKILL_DOCUMENT_TESTS = {
@@ -124,7 +125,7 @@ SKILL_DOCUMENT_IMPACTS = {
         TEST_PATHS["rplan_lifecycle"],
     },
     "rinitproject": {TEST_PATHS["project"], TEST_PATHS["handoff"], TEST_PATHS["library"]},
-    "rstate": {TEST_PATHS["rstate"], TEST_PATHS["project"]},
+    "rstate": {TEST_PATHS["dashboard"], TEST_PATHS["rstate"], TEST_PATHS["project"]},
 }
 
 SKILL_SCRIPT_IMPACTS = {
@@ -163,11 +164,11 @@ SKILL_SCRIPT_IMPACTS = {
         TEST_PATHS["rplan_independence"],
         TEST_PATHS["rplan_lifecycle"],
     },
-    "rstate": {TEST_PATHS["rstate"]},
+    "rstate": {TEST_PATHS["dashboard"], TEST_PATHS["rstate"]},
 }
 
 SHARED_SCRIPT_IMPACTS = {
-    **{name: {TEST_PATHS["library"], TEST_PATHS["speckit"], TEST_PATHS["shared_flowspec"]}
+    **{name: {TEST_PATHS["dashboard"], TEST_PATHS["library"], TEST_PATHS["speckit"], TEST_PATHS["shared_flowspec"]}
        for name in ("speckit.py", "spec_execution.py", "speckit_provider.py", "library.py", "library_text.py",
                     "library_change.py", "library_identity.py", "engineering.py")},
     "execution_runtime.py": {

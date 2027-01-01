@@ -247,7 +247,7 @@ figure details{padding:7px 15px;font-size:13px;color:var(--muted)}
 </div></div></header>
 <div class="shell">
 <div id="shade"></div>
-<nav id="sidebar" aria-label="Documentation"><details open><summary>Getting started</summary><a href="#home">Overview</a><a href="#getting-started/installation">Installation</a><a href="#getting-started/existing-project">Existing project</a><a href="#getting-started/guide">Learn in chat</a><a href="#sheet">Skill cheat sheet</a><a href="#getting-started/quickstart">Quickstart</a><a href="#getting-started/first-project">First project</a></details><details open><summary>Guides</summary><a href="#guides/task-definition">Task definition</a><a href="#guides/planning">Planning</a><a href="#guides/execution">Execution</a><a href="#guides/verification">Verification</a><a href="#guides/recovery">Recovery</a><a href="#guides/project-initialization">Project initialization</a><a href="#guides/specification-management">Specifications</a><a href="#library">Engineering library</a></details><details open><summary>Reference</summary><a href="#reference/skills">Skills</a><a href="#reference/flags">Flags</a><a href="#reference/settings">Settings</a><a href="#reference/models">Models</a><a href="#reference/artifacts">Artifacts</a><a href="#reference/terminology">Terminology</a></details><details open><summary>Configuration</summary><a href="#configuration/overview">Overview</a><a href="#configuration/interactive-menus">Keyboard menus</a><a href="#configuration/environments">Environments</a><a href="#configuration/preferences">Preferences</a><a href="#configuration/catalog">Profiles &amp; automation</a><a href="#configuration/examples/README">Example files</a><a href="#configuration/runtime">Host capabilities</a><a href="#configuration/compatibility">Compatibility</a></details><details open><summary>Integrations</summary><a href="#integrations/codex">Codex</a><a href="#integrations/copilot">GitHub Copilot</a><a href="#integrations/speckit">Spec Kit</a></details><details open><summary>Architecture</summary><a href="#architecture/overview">Overview</a><a href="#architecture/workflows">Workflows</a><a href="#architecture/agents">Agent roles</a><a href="#architecture/execution">Execution routing</a><a href="#architecture/state-and-recovery">State &amp; recovery</a><a href="#architecture/maintenance">Maintenance</a><a href="#architecture/decisions/0001-documentation">Design decisions</a></details><details open><summary>Resources</summary><a href="#troubleshooting">Troubleshooting</a><a href="#verification">Test history</a><a href="#changelog">Changelog</a><a href="#README">Documentation index</a><a href="#repository">Repository overview</a><a href="#contracts">Contract directory</a></details></nav>
+<nav id="sidebar" aria-label="Documentation"><details open><summary>Getting started</summary><a href="#home">Overview</a><a href="#getting-started/installation">Installation</a><a href="#getting-started/existing-project">Existing project</a><a href="#getting-started/guide">Learn in chat</a><a href="#sheet">Skill cheat sheet</a><a href="#getting-started/quickstart">Quickstart</a><a href="#getting-started/first-project">First project</a></details><details open><summary>Guides</summary><a href="#guides/task-definition">Task definition</a><a href="#guides/planning">Planning</a><a href="#guides/execution">Execution</a><a href="#guides/verification">Verification</a><a href="#guides/dashboard">Review dashboard</a><a href="#guides/recovery">Recovery</a><a href="#guides/project-initialization">Project initialization</a><a href="#guides/specification-management">Specifications</a><a href="#library">Engineering library</a></details><details open><summary>Reference</summary><a href="#reference/skills">Skills</a><a href="#reference/flags">Flags</a><a href="#reference/settings">Settings</a><a href="#reference/models">Models</a><a href="#reference/artifacts">Artifacts</a><a href="#reference/terminology">Terminology</a></details><details open><summary>Configuration</summary><a href="#configuration/overview">Overview</a><a href="#configuration/interactive-menus">Keyboard menus</a><a href="#configuration/environments">Environments</a><a href="#configuration/preferences">Preferences</a><a href="#configuration/catalog">Profiles &amp; automation</a><a href="#configuration/examples/README">Example files</a><a href="#configuration/runtime">Host capabilities</a><a href="#configuration/compatibility">Compatibility</a></details><details open><summary>Integrations</summary><a href="#integrations/codex">Codex</a><a href="#integrations/copilot">GitHub Copilot</a><a href="#integrations/speckit">Spec Kit</a></details><details open><summary>Architecture</summary><a href="#architecture/overview">Overview</a><a href="#architecture/workflows">Workflows</a><a href="#architecture/agents">Agent roles</a><a href="#architecture/execution">Execution routing</a><a href="#architecture/state-and-recovery">State &amp; recovery</a><a href="#architecture/maintenance">Maintenance</a><a href="#architecture/decisions/0001-documentation">Design decisions</a></details><details open><summary>Resources</summary><a href="#troubleshooting">Troubleshooting</a><a href="#verification">Test history</a><a href="#changelog">Changelog</a><a href="#README">Documentation index</a><a href="#repository">Repository overview</a><a href="#contracts">Contract directory</a></details></nav>
 <main id="main" tabindex="-1">
 <noscript>Continuous reading mode. Enable JavaScript for search, filters and diagram zoom.</noscript>
 <div id="crumb"></div>
@@ -676,6 +676,11 @@ the repository root. <a href="#getting-started/existing-project">Set up a projec
 <td>Draft decisions</td>
 </tr>
 <tr>
+<td>Explore specifications and progress</td>
+<td><code>rstate dashboard</code></td>
+<td>Offline project review</td>
+</tr>
+<tr>
 <td>Inspect work</td>
 <td><code>rreview</code> · <code>rstate project</code></td>
 <td>Findings or status</td>
@@ -1046,6 +1051,27 @@ acceptance. Strict assurance additionally rotates the judge on required full re-
 </ol>
 <h2 id="guides/verification~if-review-fails">If review fails</h2>
 <p>Return actionable failures to the execution owner. A planned run may have a bounded repair left. For a direct run, decide whether to authorize further work. For a changed requirement, return to <a href="#guides/specification-management">specification review</a>. See <a href="#reference/settings~repository-settings">verification settings</a> before changing project policy.</p>
+</article>
+<article id="guides/dashboard" hidden><h1 id="guides/dashboard~review-a-project-offline">Review a project offline</h1>
+<p><a href="#README">Documentation</a> · <a href="#reference/artifacts">Where files go</a> · <a href="#guides/recovery">Recovery</a></p>
+<p>Open the project in VS Code or GitHub Copilot. After <a href="#getting-started/existing-project">first-time setup</a>, send this in chat.</p>
+<div class="sample"><div class="bar">Prompt<button data-copy>Copy</button></div><pre tabindex="0"><code><b>rstate</b> dashboard</code></pre></div><p>Open the returned HTML file in a browser. The default is <code>reports/rflow-dashboard.html</code> in your project. The file works offline without a server. Run the command again to refresh it, then reload the page. No project settings, specifications, plans, runs or approvals change.</p>
+<h2 id="guides/dashboard~choose-a-view">Choose a view</h2>
+<ul>
+<li><strong>Engineering</strong> shows specification status, planning coverage, task progress and verification. Select a row to inspect questions, architecture decisions, deviations, plans, dependencies, individual runs and judge evidence. Search for a feature, requirement ID or check. Use <strong>Needs attention</strong> to find open questions, source problems or failed and blocked runs.</li>
+<li><strong>Business</strong> focuses on requirements, scenarios, success criteria and questions. Start in this view with <code>rstate dashboard --business</code>. Switch back to Engineering at any time.</li>
+</ul>
+<p><strong>Both views share one file.</strong> Business mode simplifies the display. It does not redact data. Keep the file private to readers authorized for the full project. Review it before sharing or committing it. Use <strong>Print review</strong> to print the visible overview and selected section.</p>
+<h2 id="guides/dashboard~see-what-changed-since-a-review">See what changed since a review</h2>
+<p>Pass the local Git commit or tag you reviewed. For example, if your team tagged the review as <code>reviewed</code>, send the following.</p>
+<div class="sample"><div class="bar">Prompt<button data-copy>Copy</button></div><pre tabindex="0"><code><b>rstate</b> dashboard <b>--since</b> reviewed</code></pre></div><p>Choose <strong>Changed</strong>, select a row and open <strong>Changes</strong>. This compares the working files, including new files, with that revision. It lists added, modified and deleted source and planning files. Modified Markdown sources show up to 50 added lines of current prose. Earlier text stays out of the report. Without a revision, the comparison uses <code>HEAD</code>. Without a local Git baseline, comparison is unavailable. RFlow never records a review automatically.</p>
+<h2 id="guides/dashboard~interpret-the-results">Interpret the results</h2>
+<ul>
+<li>The dashboard reads the active project's configured roots. It groups Markdown under the first specifications folder, standalone specifications by filename, plans and runs by owner folder, and managed FlowSpecs by feature ID. Use the same folder name to see related work together. Staged work appears under its stage. Grouping is for navigation only.</li>
+<li>Managed features use the same freshness and planned coverage checks as <code>rstate specs 001-login</code>. Pure projects need no managed index. Use standard headings such as <strong>Requirements</strong>, <strong>Acceptance scenarios</strong>, <strong>Open questions</strong>, <strong>Architecture decisions</strong> and <strong>Deviations</strong>. Use task checkboxes in <code>tasks.md</code> or a Tasks section. The report skips fenced examples, saved prompts, plan procedures and raw logs.</li>
+<li>The overview shows the most recently updated validated run in each group. <strong>Accepted run</strong> applies only to that recorded candidate. A current index, a planned check or a completed checkbox cannot establish acceptance of the current checkout. Inspect warnings for invalid or missing evidence and use <a href="#guides/recovery">recovery</a> before resuming work.</li>
+<li>An empty view means no matching review items were found. Clear filters, switch to Engineering and check <code>rconfigrepo show paths</code>. A conflicting file at the report path is preserved. Move it before generating a dashboard.</li>
+</ul>
 </article>
 <article id="guides/recovery" hidden><h1 id="guides/recovery~recover-interrupted-work">Recover interrupted work</h1>
 <p><a href="#README">Documentation</a> · <a href="#architecture/state-and-recovery">How state is protected</a></p>
@@ -1811,9 +1837,9 @@ rbench tune --search-space &lt;file&gt; [--baseline-result &lt;result&gt;] [--mo
 <p><strong>Next</strong> Stop on conflicting requirements and seek a decision.</p>
 <p><a href="#appendix/.agents/skills/rsimplify/SKILL.md">Operating instructions</a></p>
 <h2 id="reference/skills~rstate">rstate</h2>
-<p>Read status and evidence without changing state.</p>
+<p>Inspect status and evidence or generate an offline review dashboard.</p>
 <p><strong>Requires</strong> a project, managed feature or run.</p>
-<div class="sample"><div class="bar">Syntax<button data-copy>Copy</button></div><pre tabindex="0"><code>rstate validate|summarize|resume-point &lt;run.json&gt; | specs &lt;feature-id&gt; | project</code></pre></div><p><strong>Example</strong> <code>rstate project</code></p>
+<div class="sample"><div class="bar">Syntax<button data-copy>Copy</button></div><pre tabindex="0"><code>rstate validate|summarize|resume-point &lt;run.json&gt; | specs &lt;feature-id&gt; | project | dashboard [--business] [--since &lt;revision&gt;]</code></pre></div><p><strong>Example</strong> <code>rstate project</code></p>
 <p><strong>Next</strong> Correct missing evidence through its owner. Resume through the original executor.</p>
 <p><a href="#appendix/.agents/skills/rstate/SKILL.md">Operating instructions</a></p>
 <h2 id="reference/skills~rverify">rverify</h2>
@@ -2563,6 +2589,11 @@ rbench tune --search-space &lt;file&gt; [--baseline-result &lt;result&gt;] [--mo
 <td>Managed index and stage</td>
 <td><code>prompts/flowspecs/&lt;feature&gt;/index.yml</code> and <code>prompts/specexec/</code></td>
 <td>Derived records, separate from approved source text.</td>
+</tr>
+<tr>
+<td>Review dashboard</td>
+<td><code>reports/rflow-dashboard.html</code></td>
+<td><a href="#guides/dashboard">Regenerate locally</a>. Both views contain private project information.</td>
 </tr>
 <tr>
 <td>Project readiness</td>
@@ -4666,6 +4697,11 @@ roots or execution settings. Setup does not relocate existing records. See
 legacy defaults and the smaller feature set enabled by new installations.</p>
 </article>
 <article id="changelog" hidden><h1 id="changelog~rflow-changes">RFlow changes</h1>
+<h2 id="changelog~rflow-plugin-140">RFlow plugin 1.4.0</h2>
+<ul>
+<li>Generate a local <a href="#guides/dashboard">project review dashboard</a> with <code>rstate dashboard</code>. Explore requirements, decisions, plans, tasks, run evidence and changes from a reviewed Git revision.</li>
+<li>Switch between engineering and business views in one offline file. Regenerating it leaves workflow state untouched.</li>
+</ul>
 <h2 id="changelog~rflow-plugin-130">RFlow plugin 1.3.0</h2>
 <ul>
 <li>Ask <code>rguide</code> for help choosing a skill or take one of five <a href="#getting-started/guide">guided lessons</a>.</li>
@@ -4736,6 +4772,10 @@ legacy defaults and the smaller feature set enabled by new installations.</p>
 <tr>
 <td>Evaluate test evidence and independent review</td>
 <td><a href="#guides/verification">Verification</a></td>
+</tr>
+<tr>
+<td>Review specifications and progress</td>
+<td><a href="#guides/dashboard">Offline dashboard</a></td>
 </tr>
 <tr>
 <td>Resume after an interruption</td>
@@ -4827,6 +4867,10 @@ to prepare your own change or ask <code>rguide Which skill fits my task?</code>
 <tr>
 <td>Run directly, execute a plan or integrate a batch</td>
 <td><a href="#guides/execution">Execution</a></td>
+</tr>
+<tr>
+<td>Review specifications, tasks and evidence</td>
+<td><a href="#guides/dashboard">Offline dashboard</a> · <code>rstate dashboard</code></td>
 </tr>
 <tr>
 <td>Recover interrupted work</td>
@@ -6978,6 +7022,16 @@ there are no meaningful items.</p>
 </article>
 <article id="appendix/.agents/skills/rstate/SKILL.md" hidden><h1 id="appendix/.agents/skills/rstate/SKILL.md~read-only-execution-state">Read-Only Execution State</h1>
 <p>For optional tips in user-facing chat only, follow <code>_rflow_shared/learning.md</code>.</p>
+<p>For <code>rstate dashboard [--business] [--since &lt;revision&gt;]</code> follow
+<code>_rflow_shared/portable.md</code>. Run the configured Python from the active project
+root with <code>-B</code> and the absolute installed path to <code>scripts/dashboard.py</code>.
+Pass only the requested options, treating the local revision as one literal
+argument. With no revision the comparison uses HEAD. Never infer a review.
+Return the generated HTML path and any warnings. Explain that the report is
+a local snapshot, refreshed by rerunning the command. Business view hides
+engineering details on screen only. Keep the complete file private.
+Only the report under paths.reports may be refreshed. Do not start a server,
+change state, approve work, install tools silently or upload the report. Stop.</p>
 <p>For exactly <code>rstate project</code> in either mode use <strong>Readiness status</strong> in
 <code>_rflow_shared/project_definition_contract.md</code>. Run the read-only
 <code>project_definition.py status</code> procedure there, or its manual pure equivalent.

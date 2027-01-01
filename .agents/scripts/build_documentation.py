@@ -31,7 +31,7 @@ NAV = {
     "Guides": {
         "guides/task-definition": "Task definition", "guides/planning": "Planning",
         "guides/execution": "Execution", "guides/verification": "Verification",
-        "guides/recovery": "Recovery", "guides/project-initialization": "Project initialization",
+        "guides/dashboard": "Review dashboard", "guides/recovery": "Recovery", "guides/project-initialization": "Project initialization",
         "guides/specification-management": "Specifications", "library": "Engineering library",
     },
     "Reference": {

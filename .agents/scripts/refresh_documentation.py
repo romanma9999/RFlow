@@ -58,7 +58,7 @@ NOTES = {
                    "--dry-run 001-login", "Resolve stale sources before rexecspecs."),
     "rexecspecs": ("A verified stage", "Execute approved waves or preview a selected stage.",
                    "001-login --dry-run", "Inspect freshness with rstate specs and resume the matching stage."),
-    "rstate": ("A project, managed feature or run", "Read status and evidence without changing state.",
+    "rstate": ("A project, managed feature or run", "Inspect status and evidence or generate an offline review dashboard.",
                "project", "Correct missing evidence through its owner. Resume through the original executor."),
     "rreview": ("A target or uncommitted changes", "Report advisory findings without edits or acceptance.",
                 "src/ for missing boundary tests", "Start rcreate with selected finding IDs to authorize follow-up work."),
@@ -347,7 +347,7 @@ def check_prompt(root, line):
         rconfigrepo.run(root, args)
     elif name == "rinitrepo" and args != ["menu"]:
         rinitrepo.argument_parser().parse_args(args)
-    elif name == "rstate" and (not args or args[0] not in ("validate", "summarize", "resume-point", "specs", "project")):
+    elif name == "rstate" and (not args or args[0] not in ("validate", "summarize", "resume-point", "specs", "project", "dashboard")):
         raise ValueError(f"Unknown state query {line}")
 
 

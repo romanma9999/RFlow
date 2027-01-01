@@ -1,0 +1,258 @@
+<!doctype html>
+<!-- RFlow review dashboard -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>RFlow · Project review</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#152846;--muted:#526580;--line:#dce4ee;--teal:#006f62;--pale:#e2f6f0;--navy:#102540}
+body{margin:0;background:#f3f6fa;color:var(--ink);font:15px/1.55 "Segoe UI",system-ui,sans-serif}
+header{background:var(--navy);color:white}
+.wrap{width:min(1200px,94%);margin:auto}
+.flex,.switch,.bar,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.flex,.bar{justify-content:space-between}
+header .wrap{min-height:74px;padding:14px 0}
+.logo{font-size:21px;font-weight:750;letter-spacing:-.6px;gap:9px}
+.logo svg{width:30px;height:30px}
+#project{color:#c4d0e1;border-left:1px solid #486080;padding-left:18px;margin-left:8px;font-size:15px;font-weight:500;letter-spacing:0;overflow-wrap:anywhere}
+button,input,select{font:inherit;color:inherit;border:1px solid #cbd6e3;background:white;border-radius:8px;padding:8px 14px}
+button,select{cursor:pointer;font-size:14px;font-weight:600}
+button:hover{background:#edf4f9}
+:focus-visible{outline:3px solid #3084e4;outline-offset:2px}
+.switch{padding:4px;gap:2px;background:#233c59;border-radius:10px}
+.switch button{background:none;color:#d2def1;border:none;padding:7px 16px}
+.switch [aria-pressed=true]{background:white;color:var(--navy)}
+main{padding:28px 0}
+h1,h2,h3,p{margin:0}
+h1{font-size:30px;letter-spacing:-1px}
+h2{font-size:21px;letter-spacing:-.4px}
+h3{font-size:16px;margin:14px 0 4px}
+small,.sub,footer{font-size:13px;color:var(--muted)}
+.kicker,th{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}
+.card,.stat{background:white;border:1px solid var(--line);box-shadow:0 2px 4px #18355506;border-radius:13px;overflow:hidden}
+.stat{padding:16px 20px}
+.stat strong{display:block;font-size:28px;font-weight:650;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.stat:nth-child(2) strong{color:#9c5400}
+.stat:nth-child(3) strong{color:var(--teal)}
+.bar{padding:16px 22px}
+input{width:300px;max-width:100%;font-size:14px}
+.scroll{overflow:auto}
+table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:left;font-size:14px}
+th,td{padding:12px 22px;border-top:1px solid var(--line)}
+th{background:#f7f9fc}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:#f6faff}
+tr.selected{background:#edf9f7;box-shadow:inset 4px 0 var(--teal)}
+td button{background:none;padding:2px 0;border:none;text-align:left;max-width:360px;white-space:normal;overflow-wrap:anywhere}
+td small{display:block}
+.tag{display:inline-block;font-size:12px;font-weight:600;color:var(--muted);background:#edf2f8;padding:3px 9px;border-radius:6px}
+.ok{color:var(--teal);background:var(--pale)}
+.warn,.notice{color:#894600;background:#fff2db}
+.info{color:#2156a3;background:#e8f1ff}
+.notice{padding:11px 15px;border-radius:8px;margin:10px 0;overflow-wrap:anywhere}
+#detail{margin-top:20px;overflow-wrap:anywhere;scroll-margin:16px}
+#detail .bar{padding:20px 24px 10px}
+nav{padding:0 18px;display:flex;overflow:auto;border-bottom:1px solid var(--line)}
+nav button{flex:none;color:var(--muted);border:0;border-bottom:3px solid transparent;border-radius:0;padding:11px 13px}
+nav [aria-pressed=true]{border-color:var(--teal);color:var(--teal)}
+.panel{padding:8px 24px 24px}
+article,details{padding:15px 0;border-bottom:1px solid var(--line)}
+article:last-child,details:last-child{border-bottom:none}
+summary{cursor:pointer;font-weight:600}
+article p,details p{max-width:95ch;margin:6px 0}
+code{font:13px/1.6 Consolas,monospace;color:var(--muted)}
+.empty{padding:26px;text-align:center;color:var(--muted)}
+footer{padding:20px 0}
+@media(max-width:760px){
+.stats{grid-template-columns:1fr 1fr;gap:8px}
+.stat{padding:12px}
+.stat strong{font-size:23px}
+h1{font-size:25px}
+.bar,.panel,#detail .bar{padding:14px}
+nav{padding:0 5px}
+th,td{padding:10px 13px}
+#tools{width:100%}
+input{flex:1;min-width:155px}
+td button{max-width:170px}
+}
+@media print{
+body,header{background:white;color:black}
+#project{color:black}
+.switch,#tools,#print,nav button[aria-pressed=false]{display:none}
+.wrap{width:100%}
+.card,.scroll{overflow:visible}
+th,td{padding:6px;font-size:11px;white-space:normal}
+article,.stat,tr{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap flex">
+<div class="row logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 6h19l-5 6H3zm0 9h14l5 6H3zm0 9h8l-5 6H3z" fill="#5de3c3"/><path d="m23 6 6 8-5 6-5-6z" fill="#fff"/></svg>RFlow <span id="project"></span></div>
+<div class="switch" aria-label="Review mode"><button id="engineering">Engineering</button><button id="business">Business</button></div>
+</div></header>
+<main class="wrap">
+<div class="flex"><div><h1>Project review</h1><p class="sub" id="stamp"></p></div><button id="print">Print review</button></div>
+<div id="stats" class="stats"></div>
+<div id="alerts"></div>
+<section class="card">
+<div class="bar"><h2 id="list"></h2>
+<div class="row" id="tools"><input type="search" id="query" placeholder="Find a feature or requirement" aria-label="Search review"><select id="filter" aria-label="Filter features">
+<option value="all">All items</option><option value="attention">Needs attention</option><option value="changed">Changed</option></select></div></div>
+<div class="scroll" id="overview"></div>
+</section>
+<section class="card" id="detail" aria-live="polite"></section>
+<footer>Read-only snapshot · Regenerate with <code>rstate dashboard</code> to refresh. Both views are stored in this file. Share only with people authorized to see the full report.</footer>
+</main>
+<script type="application/json" id="data">{{DATA}}</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const data = JSON.parse($("data").textContent);
+const esc = text => String(text).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+const prose = text => esc(text).replaceAll("**","").replace(/^[-*] /,"• ");
+const tag = (text,tone="") => '<span class="tag '+tone+'">'+esc(text)+'</span>';
+const notice = text => '<p class="notice">'+esc(text)+'</p>';
+const empty = text => '<p class="empty">'+esc(text)+'</p>';
+const metric = (label,count) => '<div class="stat"><div class="kicker">'+label+'</div><strong>'+count+'</strong></div>';
+let business = data.business, selected, tab = 0;
+$("project").textContent = data.project;
+document.title = data.project+" · RFlow review";
+$("print").onclick = () => window.print();
+$("filter").options[2].disabled = !data.baseline;
+function topics(row){
+  return row.specs.flatMap(doc => doc.groups.filter(group => group.business));
+}
+function questions(row){
+  return row.questions.filter(q => !business || q.business);
+}
+function attention(row){
+  return business ? questions(row).length > 0 || row.warnings.length > 0 : row.attention;
+}
+function items(){
+  return data.rows.filter(row => !business || topics(row).length);
+}
+function specState(row){
+  if(row.freshness) return tag("Index "+row.freshness,row.freshness==="current"?"ok":"warn");
+  return row.specs.length ? tag("Documented","info") : tag("No source");
+}
+function planState(row){
+  if(row.chunks.length) return tag(row.chunks.filter(c=>c.state==="planned").length+" / "+row.chunks.length+" planned","info");
+  return (row.plans.length||row.tasks.length) ? tag(row.plans.length?row.plans.length+" docs":"Task list","info") : tag("No plan");
+}
+function execution(row){
+  const done = row.tasks.filter(t=>t.done).length;
+  const tasks = row.tasks.length ? done+" / "+row.tasks.length+" tasks" : "";
+  return row.runs.length ? tag(row.runs[0].outcome,"info")+'<small>'+tasks+'</small>' : tasks || tag("No run");
+}
+function verification(row){
+  const run = row.runs[0];
+  if(!run) return tag("No evidence");
+  if(run.outcome==="accepted") return tag("Accepted run","ok");
+  if(["failed","blocked"].includes(run.outcome)) return tag(run.outcome,"warn");
+  return tag("Unverified");
+}
+function render(){
+  $("business").setAttribute("aria-pressed",business);
+  $("engineering").setAttribute("aria-pressed",!business);
+  $("stamp").textContent = "Local snapshot · "+data.generated+(business ? "" : " · "+data.mode+" library");
+  const all = items();
+  const tasks = all.flatMap(row=>row.tasks);
+  $("stats").innerHTML = metric(business?"Features":"Review groups",all.length)+
+    metric("Needs attention",all.filter(attention).length)+
+    (business ? metric("Open questions",all.flatMap(questions).length) :
+      metric("Tasks complete",tasks.filter(t=>t.done).length+" / "+tasks.length))+
+    metric("Changed groups",data.baseline ? all.filter(row=>row.changes.length).length : "—");
+  $("alerts").innerHTML = business ? (data.warnings.length?notice("Some sources could not be checked. See Engineering for details."):"") :
+    data.warnings.map(notice).join("")+data.scopes.map(s=>'<p><b>'+esc(s.name)+'</b> · Reported assessment '+esc(s.assessed??"unknown")+
+    ' · Reported approval '+esc(s.approved??"unknown")+' · References checked only</p>'+s.gaps.map(notice).join("")).join("");
+  const query = $("query").value.trim().toLowerCase(), filter = $("filter").value;
+  const rows = all.filter(row => (filter==="all" || (filter==="attention" ? attention(row) : row.changes.length)) &&
+    JSON.stringify(business ? [row.title,topics(row)] : row).toLowerCase().includes(query));
+  $("list").textContent = (business?"Features":"Workflow")+" · "+rows.length;
+  if(!rows.includes(selected)) selected=rows[0];
+  const titles = business ? ["Feature","Questions","Review","Changes"] :
+    ["Feature or group","Specification","Planning","Execution","Verification","Changes"];
+  $("overview").innerHTML = rows.length ? '<table><thead><tr>'+titles.map(t=>'<th>'+t+'</th>').join("")+'</tr></thead><tbody>'+
+    rows.map(row=>'<tr class="'+(row===selected?"selected":"")+'"><td><button aria-pressed="'+(row===selected)+'">'+esc(row.title)+'</button> '+
+      (attention(row)?tag("Review","warn"):"")+(!business && row.title!==row.id ? '<small>'+esc(row.id)+'</small>':"")+'</td>'+
+      (business ? '<td>'+questions(row).length+'</td><td>'+(row.warnings.length?tag("Check sources","warn"):tag("Available"))+'</td>' :
+        [specState(row),planState(row),execution(row),verification(row)].map(cell=>'<td>'+cell+'</td>').join(""))+
+      '<td>'+(data.baseline ? row.changes.length?tag(row.changes.length+(row.changes.length===1?" file":" files"),"info"):"—":"N/A")+'</td></tr>').join("")+
+    '</tbody></table>' : empty(all.length?"No matching items. Try another search or filter.":"No reviewable items in this view.");
+  $("overview").querySelectorAll("tbody tr").forEach((tr,i)=>tr.onclick=()=>{
+    selected=rows[i]; tab=0; render(); $("detail").scrollIntoView({block:"nearest"});
+    $("detail").querySelector("button").focus({preventScroll:true});
+  });
+  detail();
+}
+function documents(docs){
+  return docs.map(doc=>{
+    const groups=doc.groups.filter(g=>!business||g.business);
+    if(business&&!groups.length) return "";
+    return '<article>'+(business?"":'<code>'+esc(doc.path)+'</code>')+
+      groups.map(g=>'<h3>'+prose(g.title)+(business||!g.line?"":' <small>· L'+g.line+'</small>')+'</h3>'+
+      g.lines.map(line=>'<p>'+prose(line)+'</p>').join("")).join("")+'</article>';
+  }).join("");
+}
+function entries(list){
+  return list.map(e=>'<article>'+(business?"":'<code>'+esc(e.path)+' · L'+e.line+'</code>')+
+    (e.section?'<h3>'+prose(e.section)+'</h3>':"")+'<p>'+("done" in e?tag(e.done?"Done":"Open",e.done?"ok":"")+" ":"")+prose(e.text)+'</p></article>').join("");
+}
+function plans(row){
+  return row.chunks.map(c=>'<article><b>'+esc(c.id)+'</b> '+tag(c.state)+'<p>Depends on · '+esc(c.depends.join(", ")||"None listed")+
+    '</p><p>Covers · '+esc(c.covers.join(", "))+'</p>'+Object.entries(c.trace).map(([source,criteria])=>
+    Object.entries(criteria).map(([id,checks])=>'<p>'+esc(source+" → "+id+" → "+checks.join(", "))+'</p>').join("")).join("")+'</article>').join("")+
+    entries(row.tasks)+documents(row.plans);
+}
+function evidence(row){
+  return '<p class="sub">Most recently updated run first. Acceptance applies only to the recorded candidate. A plan or a completed task provides no verdict.</p>'+
+    (row.runs.map(run=>'<article><b>'+esc(run.id)+'</b> '+tag(run.outcome,run.outcome==="accepted"?"ok":"")+
+      '<p>'+esc(run.phase+" · Cleanup "+run.cleanup+" · "+run.updated)+'</p><code>'+esc(run.path)+'</code>'+
+      (run.blocker?notice(run.blocker):"")+run.children.map(text=>'<p>'+esc(text)+'</p>').join("")+
+      (run.checks||[]).map(text=>'<p>'+esc(text)+'</p>').join("")+
+      Object.entries({Plan:run.source,Candidate:run.candidate,Verdict:run.verdict,"Judge result":run.evidence,"SHA-256":run.digest})
+      .filter(([,value])=>value).map(([key,value])=>'<p>'+key+' · <code>'+esc(value)+'</code></p>').join("")+'</article>').join("")||empty("No validated run evidence."));
+}
+function changes(row){
+  if(!data.baseline) return empty("No local Git baseline. No comparison available.");
+  return '<p>Working files compared with '+esc(data.reference)+(business?"":" · <code>"+esc(data.baseline)+"</code>")+'</p>'+
+    (business ? '<p>'+row.changes.length+' source or planning files changed.</p>' :
+      row.changes.map(c=>'<article>'+tag(c.status,"info")+' <code>'+esc(c.path)+'</code>'+
+        (c.unavailable ? '<p>Line comparison unavailable.</p>' : c.lines ?
+          '<p>'+c.added+' lines added · '+c.removed+' removed'+(c.added>50?' · First 50 additions shown':'')+'</p>'+
+          c.lines.map(([n,line])=>'<p><code>L'+n+'</code> '+prose(line)+'</p>').join("") : "")+'</article>').join("")||empty("No source or planning changes."));
+}
+function detail(){
+  const row=selected;
+  $("detail").hidden=!row;
+  if(!row) return;
+  const views=[
+    [business?"Requirements & scenarios":"Specification",()=>documents(row.specs)],
+    ["Questions · "+questions(row).length,()=>entries(questions(row))],
+    ...business?[]:[
+      ["Decisions & deviations",()=>entries(row.decisions)],
+      ["Plans & tasks",()=>plans(row)],
+      ["Runs & evidence",()=>evidence(row)]],
+    ["Changes",()=>changes(row)]
+  ];
+  $("detail").innerHTML='<div class="bar"><h2>'+esc(row.title)+'</h2>'+
+    (!business?specState(row):"")+'</div><nav aria-label="Review sections">'+views.map(([label],i)=>
+    '<button aria-pressed="'+(i===tab)+'">'+label+'</button>').join("")+'</nav><div class="panel">'+
+    (business ? row.warnings.length?notice("Review source issues with the engineering team."):"":row.warnings.map(notice).join(""))+
+    (views[tab][1]()||empty("No entries in this section."))+'</div>';
+  const buttons=$("detail").querySelectorAll("button");
+  buttons.forEach((button,i)=>button.onclick=()=>{tab=i;detail();$("detail").querySelectorAll("button")[i].focus()});
+}
+$("engineering").onclick=()=>{business=false;tab=0;render()};
+$("business").onclick=()=>{business=true;tab=0;render()};
+$("query").oninput=render;
+$("filter").onchange=render;
+render();
+</script>
+</body>
+</html>

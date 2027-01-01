@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2027-01-01T20:44:37+00:00",
+  "generated_at_utc": "2027-01-01T21:34:58+00:00",
   "skill_count": 23,
   "skills": [
     {
@@ -171,12 +171,12 @@
       "size_bytes": 9821
     },
     {
-      "argument_hint": "validate|summarize|resume-point <run.json> | specs <feature-id> | project",
-      "description": "Inspect project readiness, cohesive or batch runs and report Spec Kit feature freshness and planned coverage without writing state.",
+      "argument_hint": "validate|summarize|resume-point <run.json> | specs <feature-id> | project | dashboard [--business] [--since <revision>]",
+      "description": "Inspect readiness, runs and Spec Kit coverage or generate an offline project review dashboard without changing workflow state.",
       "name": "rstate",
       "path": ".agents/skills/rstate/SKILL.md",
-      "sha256": "38930bdb674f4f926b336060863be648ff7856277800588ca5f976ccc1f379a0",
-      "size_bytes": 2599
+      "sha256": "fcec243905f67e272193cac5947e020b14a12ed9cb1789cec209050cfcd359ab",
+      "size_bytes": 3383
     },
     {
       "argument_hint": "<judge_assignment.json> | <task-and-exact-candidate>",

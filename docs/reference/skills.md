@@ -348,12 +348,12 @@ rsimplify <explicit target/scope> [simplification notes]
 
 ## rstate
 
-Read status and evidence without changing state.
+Inspect status and evidence or generate an offline review dashboard.
 
 **Requires** a project, managed feature or run.
 
 ```plaintext
-rstate validate|summarize|resume-point <run.json> | specs <feature-id> | project
+rstate validate|summarize|resume-point <run.json> | specs <feature-id> | project | dashboard [--business] [--since <revision>]
 ```
 
 **Example** `rstate project`

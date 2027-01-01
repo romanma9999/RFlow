@@ -1,5 +1,10 @@
 # RFlow changes
 
+## RFlow plugin 1.4.0
+
+- Generate a local [project review dashboard](docs/guides/dashboard.md) with `rstate dashboard`. Explore requirements, decisions, plans, tasks, run evidence and changes from a reviewed Git revision.
+- Switch between engineering and business views in one offline file. Regenerating it leaves workflow state untouched.
+
 ## RFlow plugin 1.3.0
 
 - Ask `rguide` for help choosing a skill or take one of five [guided lessons](docs/getting-started/guide.md).

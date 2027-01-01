@@ -1,12 +1,23 @@
 ---
 name: rstate
-description: Inspect project readiness, cohesive or batch runs and report Spec Kit feature freshness and planned coverage without writing state.
-argument-hint: "validate|summarize|resume-point <run.json> | specs <feature-id> | project"
+description: Inspect readiness, runs and Spec Kit coverage or generate an offline project review dashboard without changing workflow state.
+argument-hint: "validate|summarize|resume-point <run.json> | specs <feature-id> | project | dashboard [--business] [--since <revision>]"
 ---
 
 # Read-Only Execution State
 
 For optional tips in user-facing chat only, follow `_rflow_shared/learning.md`.
+
+For `rstate dashboard [--business] [--since <revision>]` follow
+`_rflow_shared/portable.md`. Run the configured Python from the active project
+root with `-B` and the absolute installed path to `scripts/dashboard.py`.
+Pass only the requested options, treating the local revision as one literal
+argument. With no revision the comparison uses HEAD. Never infer a review.
+Return the generated HTML path and any warnings. Explain that the report is
+a local snapshot, refreshed by rerunning the command. Business view hides
+engineering details on screen only. Keep the complete file private.
+Only the report under paths.reports may be refreshed. Do not start a server,
+change state, approve work, install tools silently or upload the report. Stop.
 
 For exactly `rstate project` in either mode use **Readiness status** in
 `_rflow_shared/project_definition_contract.md`. Run the read-only

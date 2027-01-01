@@ -31,6 +31,7 @@
 | Set up or check a project | `rinitrepo` · `rinitrepo doctor` | Configure or inspect |
 | Adjust preferences | `rconfigrepo` | Review personal and shared settings |
 | Discuss engineering rules | `rinitproject` | Draft decisions |
+| Explore specifications and progress | `rstate dashboard` | Offline project review |
 | Inspect work | `rreview` · `rstate project` | Findings or status |
 | Simplify existing code | `rsimplify` | Edit an approved scope |
 

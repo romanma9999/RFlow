@@ -18,6 +18,7 @@
 | Choose between direct execution, a single plan and a batch | [Planning](guides/planning.md) |
 | Run a task or a prepared plan | [Execution](guides/execution.md) |
 | Evaluate test evidence and independent review | [Verification](guides/verification.md) |
+| Review specifications and progress | [Offline dashboard](guides/dashboard.md) |
 | Resume after an interruption | [Recovery](guides/recovery.md) |
 | Set engineering milestones, deliverables and approval rules | [Project initialization](guides/project-initialization.md) |
 | Change a requirement or fix a defect under an existing rule | [Specification management](guides/specification-management.md) |

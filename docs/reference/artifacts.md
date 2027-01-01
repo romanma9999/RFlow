@@ -17,6 +17,7 @@ Use `rconfigrepo show paths` to see the current roots. Substitute the configured
 | Pure project definition | `specs/project.md` | Optional, published after review. |
 | Managed definition | `.specify/memory/constitution.md` by default | Replaces the pure definition as authority. |
 | Managed index and stage | `prompts/flowspecs/<feature>/index.yml` and `prompts/specexec/` | Derived records, separate from approved source text. |
+| Review dashboard | `reports/rflow-dashboard.html` | [Regenerate locally](../guides/dashboard.md). Both views contain private project information. |
 | Project readiness | `reports/project-readiness.yml` | Optional evidence references bound to the definition. |
 | Lessons | `.runtime/rflow/lessons/` after fresh setup | Owner-controlled pain files. Inspect [defaults](settings.md) for older layouts. |
 

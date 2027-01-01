@@ -38,6 +38,7 @@ After [setup](#install) and successful finalization, send `rplan --dry-run` to p
 | --- | --- |
 | Choose a command, scope or approval boundary | [Skill reference](docs/reference/skills.md) |
 | Run directly, execute a plan or integrate a batch | [Execution](docs/guides/execution.md) |
+| Review specifications, tasks and evidence | [Offline dashboard](docs/guides/dashboard.md) · `rstate dashboard` |
 | Recover interrupted work | [Recovery](docs/guides/recovery.md) |
 | Check a result | [Verification](docs/guides/verification.md) |
 

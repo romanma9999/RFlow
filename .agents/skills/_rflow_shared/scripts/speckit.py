@@ -134,20 +134,20 @@ class Project:
             raise ValueError(f"Invalid derived index: {name}. Preserve and review before rebuilding.")
         return index
 
-    def sync(self, feature, action, apply=False, *, expected_digest=None):
-        current = self.snapshot(feature)
-        old = self.read_index(feature)
-        if action == "create" and old:
-            raise ValueError("Already indexed. Use update.")
-        if action == "update" and not old:
-            raise ValueError("No prior index. Use create.")
+    def compare(self, current):
+        """Read-only status for an already captured library snapshot."""
+        old = self.read_index(current["feature"])
+        return {**self._impact(current, old), "coverage": self.coverage(current)}
+
+    def _impact(self, current, old):
+        feature = current["feature"]
         path = f"{self.folder(feature)}/index.yml"
         before = old["items"] if old else {}
         after = current["items"]
         changed = old != current
         previous_hashes = old["source_hashes"] if old else {}
         hashes = current["source_hashes"]
-        impact = {"feature": feature, "index": path, "spec_sha256": current["spec_sha256"],
+        return {"feature": feature, "index": path, "spec_sha256": current["spec_sha256"],
                   "state": "missing" if not old else "stale" if changed else "current",
                   "changed_paths": sorted(path for path in hashes.keys() | previous_hashes.keys()
                                           if hashes.get(path) != previous_hashes.get(path)),
@@ -156,17 +156,26 @@ class Project:
                                     if before[key]["sha256"] != after[key]["sha256"]),
                   "affected_chunks": sorted(set((old or {}).get("chunks", {})) | set(current["chunks"])) if changed else [],
                   "blockers": current["blockers"]}
+
+    def sync(self, feature, action, apply=False, *, expected_digest=None):
+        current = self.snapshot(feature)
         if action == "status":
-            return {**impact, "coverage": self.coverage(current)}
+            return self.compare(current)
+        old = self.read_index(feature)
+        if action == "create" and old:
+            raise ValueError("Already indexed. Use update.")
+        if action == "update" and not old:
+            raise ValueError("No prior index. Use create.")
+        impact = self._impact(current, old)
         if action == "sync":
             # Bind review to both the old mapping and the proposed source snapshot.
             impact["sync_sha256"] = fingerprint([old["spec_sha256"] if old else None, current["spec_sha256"]])
             if apply and expected_digest != impact["sync_sha256"]:
                 raise ValueError("FlowSpec preview changed or missing. Repeat sync before applying.")
-        if changed and apply:
+        if impact["state"] != "current" and apply:
             if current["blockers"]:
                 raise ValueError(str(current["blockers"]))
-            write(self.path(path), dump(current), replace=bool(old))
+            write(self.path(impact["index"]), dump(current), replace=bool(old))
             impact["state"] = "current"
         return impact
 
