@@ -8,6 +8,8 @@ Resolve workflow options through `_rflow_shared/flag_contract.md` before acting.
 
 # rbench
 
+For optional tips in user-facing chat only, follow `_rflow_shared/learning.md`.
+
 Apply `_rflow_shared/portable.md` before routing or dispatch. Its host and configuration checks govern the defaults below. Check features.benchmarks first.
 
 Benchmark design follows

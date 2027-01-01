@@ -6,6 +6,8 @@ argument-hint: "<judge_assignment.json> | <task-and-exact-candidate>"
 
 # Exact-Candidate Verification
 
+For optional tips in user-facing chat only, follow `_rflow_shared/learning.md`.
+
 In managed mode apply `_rflow_shared/library_contract.md` within this role’s existing authority.
 
 Apply `_rflow_shared/portable.md` before routing or dispatch. Its host and configuration checks govern the defaults below.

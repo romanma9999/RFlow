@@ -70,6 +70,7 @@ GENERIC_SKILL_DOCUMENT_TESTS = {
 }
 
 KNOWN_RFLOW_SKILLS = {
+    "rguide",
     "rbench",
     "rclarify",
     "rcreate",
@@ -94,6 +95,7 @@ KNOWN_RFLOW_SKILLS = {
 }
 
 SKILL_DOCUMENT_IMPACTS = {
+    "rguide": {".agents/skills/rguide/tests/test_guide.py"},
     "rbench": {TEST_PATHS["bench_static"]},
     "reditjson": set(),
     "rexec": {

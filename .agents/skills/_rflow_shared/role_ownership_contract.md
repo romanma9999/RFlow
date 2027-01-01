@@ -54,6 +54,7 @@ refresh an index.
 
 | Role           | Unique authority sentence                                                                                                                                                                                                   |
 | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `rguide`       | Teaches from installed skills and read-only context. May store personal learning choices and opted-in lesson progress. Never changes the project, replaces a live task, dispatches work or authorizes execution. |
 | `rclarify`     | Takes a task definition plus corrections, returns clarified task state, may revise prompt-state content, and must not finalize, evaluate, plan, or execute.                                                                 |
 | `rcreate`      | Takes a task request, returns a paste-ready structured prompt definition, may update prompt-state artifacts when its workflow calls for them, and must not evaluate, plan, or execute.                                      |
 | `rcreatebatch` | Takes prepared cohesive child folders and independence evidence, writes a validated flat batch index, and must not decompose, schedule, or execute work.                                                                    |

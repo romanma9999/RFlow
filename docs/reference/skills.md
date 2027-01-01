@@ -6,7 +6,7 @@
 
 Examples are assistant prompts. Replace sample files, IDs and paths with real inputs. Some examples change files or start work. Review [effective settings](settings.md) first.
 
-[rinitrepo](#rinitrepo) · [rconfigrepo](#rconfigrepo) · [rinitproject](#rinitproject) · [rcreate](#rcreate) · [rclarify](#rclarify) · [rrefine](#rrefine) · [rfinalize](#rfinalize) · [rsavefinal](#rsavefinal) · [rplan](#rplan) · [rexec](#rexec) · [rexecplan](#rexecplan) · [rcreatebatch](#rcreatebatch) · [rexecbatch](#rexecbatch) · [rplanspecs](#rplanspecs) · [rexecspecs](#rexecspecs) · [rstate](#rstate) · [rreview](#rreview) · [rverify](#rverify) · [rsimplify](#rsimplify) · [reditjson](#reditjson) · [rbench](#rbench) · [file-delivery-guard](#file-delivery-guard)
+[rguide](#rguide) · [rinitrepo](#rinitrepo) · [rconfigrepo](#rconfigrepo) · [rinitproject](#rinitproject) · [rcreate](#rcreate) · [rclarify](#rclarify) · [rrefine](#rrefine) · [rfinalize](#rfinalize) · [rsavefinal](#rsavefinal) · [rplan](#rplan) · [rexec](#rexec) · [rexecplan](#rexecplan) · [rcreatebatch](#rcreatebatch) · [rexecbatch](#rexecbatch) · [rplanspecs](#rplanspecs) · [rexecspecs](#rexecspecs) · [rstate](#rstate) · [rreview](#rreview) · [rverify](#rverify) · [rsimplify](#rsimplify) · [reditjson](#reditjson) · [rbench](#rbench) · [file-delivery-guard](#file-delivery-guard)
 
 ## file-delivery-guard
 
@@ -201,6 +201,22 @@ rfinalize [--save|--no-save] [--plan|--no-plan] [--spec] [--exec|--no-exec] [--r
 **Next** On missing decisions return to rclarify. After success preview with rplan.
 
 [Operating instructions](../../.agents/skills/rfinalize/SKILL.md) · [Options and defaults](flags.md#rfinalize)
+
+## rguide
+
+Learn in chat. Only explicit personal choices enable tips or progress.
+
+**Requires** a goal or a question.
+
+```plaintext
+rguide [intro | task | project | specs | plan | suggest <goal> | explain <skill or option> | resume | sheet | learning on|basic|detailed|off | progress on|off | status | question]
+```
+
+**Example** `rguide intro`
+
+**Next** Try rguide task or ask which skill to use.
+
+[Operating instructions](../../.agents/skills/rguide/SKILL.md)
 
 ## rinitproject
 

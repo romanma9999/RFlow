@@ -25,6 +25,7 @@ NAV = {
     "Getting started": {
         "home": "Overview", "getting-started/installation": "Installation",
         "getting-started/existing-project": "Existing project",
+        "getting-started/guide": "Learn in chat", "sheet": "Skill cheat sheet",
         "getting-started/quickstart": "Quickstart", "getting-started/first-project": "First project",
     },
     "Guides": {
@@ -56,6 +57,7 @@ NAV = {
                   "contracts": "Contract directory"},
 }
 EXTRAS = {
+    "sheet": ".agents/skills/rguide/cheat-sheet.md",
     "repository": "README.md", "changelog": "CHANGELOG.md",
     "contracts": ".agents/skills/_rflow_shared/README.md",
     "configuration": "docs/configuration.md", "project-initialization": "docs/project-initialization.md",
@@ -238,15 +240,17 @@ def main():
     try:
         subprocess.run([sys.executable, "-B", str(Path(__file__).with_name("refresh_documentation.py")), "check"],
                        cwd=ROOT, check=True)
-        content = Manual().build()
-        if TARGET.is_symlink():
-            raise ValueError("Expected a regular output file")
-        if args.action == "check":
-            if not TARGET.exists() or TARGET.read_bytes() != content:
-                raise ValueError(f"Stale {TARGET.name}. Run build_documentation.py build")
-        else:
-            TARGET.write_bytes(content)
-        print(f"OK: {TARGET.name} ({len(content):,} bytes) SHA-256 {sha256(content).hexdigest()}")
+        sheet = MD.render(read(ROOT / EXTRAS["sheet"]))
+        standalone = read(TOOLS / "sheet.html").replace("@@SHEET@@", sheet).encode("utf-8")
+        for target, content in ((TARGET, Manual().build()), (ROOT / "RFlow-Cheat-Sheet.html", standalone)):
+            if target.is_symlink():
+                raise ValueError(f"Expected a regular output file for {target.name}")
+            if args.action == "check":
+                if not target.exists() or target.read_bytes() != content:
+                    raise ValueError(f"Stale {target.name}. Run build_documentation.py build")
+            else:
+                target.write_bytes(content)
+            print(f"OK: {target.name} ({len(content):,} bytes) SHA-256 {sha256(content).hexdigest()}")
     except (ValueError, OSError, subprocess.CalledProcessError) as exc:
         sys.exit(f"Manual {args.action} failed: {exc}")
 

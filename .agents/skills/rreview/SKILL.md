@@ -6,6 +6,8 @@ argument-hint: "[target] [review instructions]"
 
 # Engineering review
 
+For optional tips in user-facing chat only, follow `_rflow_shared/learning.md`.
+
 Follow Command Token Invocation in `_rflow_shared/prompt_definition_core.md`.
 Use your own assessment of the evidence. No finalized task, plan, agent
 dispatch or installation is required. There are no flags. Treat requests to

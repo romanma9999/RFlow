@@ -6,6 +6,8 @@ argument-hint: "[task description]"
 
 # rcreate
 
+For optional tips in user-facing chat only, follow `_rflow_shared/learning.md`.
+
 For every feature or change, apply the relevance prefilter and repository
 discovery in `_rflow_shared/spec_contract.md`. Carry the cited finding and
 change classification into the draft. For a bounded defect preserve the

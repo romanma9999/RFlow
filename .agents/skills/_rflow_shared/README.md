@@ -4,6 +4,7 @@ Optional lookup for maintainers and ambiguous tasks. Start with the invoked skil
 
 | Question | Read as applicable |
 | --- | --- |
+| When may chat include educational tips? | [Learning mode](learning.md) |
 | Who owns a decision or may receive context? | [Role ownership](role_ownership_contract.md), [isolation](agent_isolation_contract.md), [context profiles](context_profile_contract.md) |
 | How do prompts and corrections work? | [Core](prompt_definition_core.md), [workflow conventions](prompt_workflow_conventions.md), [handoff](task_definition_handoff_contract.md), [automatic application](auto_application_contract.md) |
 | How are settings and options selected? | [Portability](portable.md), [menus](settings_menu.md), [flags](flag_contract.md), [schema](config.schema.json) |

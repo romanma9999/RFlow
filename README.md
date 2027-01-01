@@ -6,6 +6,13 @@ Turn an engineering request into a task, choose how to implement it and check th
 
 **Offline manual** · Open `RFlow-Documentation.html` from the repository root in a browser. On GitHub, select the file and choose **Download raw file**. Double-click the saved file to read, search, explore diagrams and print. No installation or internet connection is needed.
 
+## Learn in chat
+
+Start with `rguide intro` for a ten-minute practice session. Try `rguide task`
+to prepare your own change or ask `rguide Which skill fits my task?`
+[Guided lessons](docs/getting-started/guide.md) · [Skill cheat sheet](.agents/skills/rguide/cheat-sheet.md)
+· Print `RFlow-Cheat-Sheet.html` from the offline ZIP or repository root.
+
 ## First task
 
 ### Nominal Task Definition Flow (TDF)
@@ -72,7 +79,7 @@ rcreate Address R1 and R3 from this review.
 Already installed? [Set up an existing project in Copilot Chat](docs/getting-started/existing-project.md).
 The [Windows plugin guide](docs/getting-started/installation.md#windows-copilot-plugin)
 covers both clients, Python setup and an alternative for clients that cannot select a branch.
-All 22 skills use the active project's settings, saved prompts, specs and run data.
+All 23 skills use the active project's settings, saved prompts, specs and run data.
 
 For a [project installation](docs/getting-started/installation.md#project-installation),
 run the following in a terminal after copying the required files.

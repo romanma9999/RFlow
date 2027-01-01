@@ -6,6 +6,8 @@ argument-hint: "[menu | show | doctor | configuration request]"
 
 # rinitrepo
 
+For optional tips in user-facing chat only, follow `_rflow_shared/learning.md`.
+
 ## Windows Copilot plugin
 
 When invoked through the Windows plugin or its offline installer, check the per-user runtime **before**
@@ -74,6 +76,22 @@ commands. Explain relevant suggestions and ask only about unresolved material ch
 - Review changed files, verify ignores and role availability, report unresolved
   dependencies, unavailable features and the actual level. Use a second dry run
   to confirm idempotence. With no Python, give manual setup guidance only.
+
+## Optional introduction after successful setup
+
+After a user-initiated setup has been applied and validated, offer these
+choices once in the chat. Keep the setup result visible. For an existing
+configuration that was just inspected, a blocked or canceled setup, a
+preview, an automated call, or any read-only command, skip this offer.
+
+1. Try the ten-minute tour — `rguide intro`
+2. Prepare a real task — `rguide task`
+3. Show the essentials — `rguide sheet`
+4. Skip for now
+
+Wait for a choice. Only if the user selects a lesson or sheet, follow
+`../rguide/SKILL.md` for that choice. Skipping changes nothing. Never
+enroll the user in saved progress or tips during setup.
 
 ## Optional Spec Kit integration
 

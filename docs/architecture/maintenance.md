@@ -44,6 +44,17 @@ commit leaves the published version unchanged.
    version offered after refreshing the marketplace. Update an existing
    installation and confirm that project settings and saved work survive.
 
+## Maintain the guide
+
+The [guide skill](../../.agents/skills/rguide/SKILL.md) uses live discovery,
+skill instructions and the existing flag and settings definitions. Keep lesson
+IDs and step positions stable across upgrades. The helper stores only mode,
+saving preference, current lesson and step, and completions in
+`%LOCALAPPDATA%\RFlow\learning.json`. Keep this separate from project lessons
+learned. Update the [skill map](../../.agents/skills/rguide/cheat-sheet.md) when
+adding a skill. The manual build renders the same source in the manual and
+`RFlow-Cheat-Sheet.html`. Commit both generated HTML files.
+
 ## Publish the Windows offline ZIP
 
 From the tested release checkout, stage all intended source files and rebuild

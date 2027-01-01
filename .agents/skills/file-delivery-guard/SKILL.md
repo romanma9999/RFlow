@@ -6,6 +6,8 @@ argument-hint: "[file request]"
 
 # File Delivery Guard
 
+For optional tips in user-facing chat only, follow `_rflow_shared/learning.md`.
+
 Use this skill whenever the user asks to create a file, archive, document, code file, prompt pack, zip, or other deliverable artifact.
 
 ## Core rule

@@ -12,6 +12,8 @@ Only a current project draft can proceed to `rfinalize --spec` for owner review.
 
 # Direct Execution
 
+For optional tips in user-facing chat only, follow `_rflow_shared/learning.md`.
+
 For a feature or change without carried discovery, apply `_rflow_shared/spec_contract.md`. In managed mode follow `_rflow_shared/library_contract.md` without changing the selected route.
 
 Before edits recheck applicable project rules and required evidence. Stop

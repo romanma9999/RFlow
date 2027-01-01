@@ -8,6 +8,8 @@ Resolve workflow options through `_rflow_shared/flag_contract.md` before acting.
 
 # rrefine
 
+For optional tips in user-facing chat only, follow `_rflow_shared/learning.md`.
+
 In managed mode apply `_rflow_shared/library_contract.md` within this role’s existing authority.
 
 When configured, apply the relevant sections of `_rflow_shared/portable.md`.

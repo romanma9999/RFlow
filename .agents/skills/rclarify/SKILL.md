@@ -6,6 +6,8 @@ argument-hint: "[clarifications]"
 
 # rclarify
 
+For optional tips in user-facing chat only, follow `_rflow_shared/learning.md`.
+
 Recheck repository discovery in `_rflow_shared/spec_contract.md` when scope changes.
 
 When configured, apply the relevant sections of `_rflow_shared/portable.md`.

@@ -46,7 +46,8 @@ def build(wheels, destination):
         package.writestr("plugin/offline.json", json.dumps({"files": hashes}, indent=2))
         for name in ("Manage-RFlow.py", "Install-RFlow.ps1", "Uninstall-RFlow.ps1", "Getting-Started.html"):
             package.write(HERE / name, name)
-        package.write(ROOT / "RFlow-Documentation.html", "RFlow-Documentation.html")
+        for name in ("RFlow-Documentation.html", "RFlow-Cheat-Sheet.html"):
+            package.write(ROOT / name, name)
     with ZipFile(filename) as package:
         broken = package.testzip()
         if broken:

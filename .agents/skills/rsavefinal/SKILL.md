@@ -10,6 +10,8 @@ Only a current project draft can proceed to `rfinalize --spec` for owner review.
 
 # rsavefinal
 
+For optional tips in user-facing chat only, follow `_rflow_shared/learning.md`.
+
 When configured, apply the relevant sections of `_rflow_shared/portable.md`.
 
 Use this skill when:

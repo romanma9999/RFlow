@@ -11,7 +11,7 @@ A local installation simply places both roots in the same directory.
 
 Use the offline ZIP for VS Code and the GitHub Copilot app when the computer
 cannot access GitHub or Python package downloads. Both methods supply the same
-22 skills. Choose one to avoid duplicates.
+23 skills. Choose one to avoid duplicates.
 
 1. On a connected computer, get the Windows offline ZIP and its SHA-256 file
    from the [RFlow release](https://github.com/romanma9999/RFlow/releases/latest).
@@ -46,7 +46,7 @@ your organization's approved software installation process.
 
 ## Windows Copilot plugin
 
-Install **rflow** from **rflow-marketplace**. One plugin supplies all 22 skills.
+Install **rflow** from **rflow-marketplace**. One plugin supplies all 23 skills.
 The client manages the package. You can open another project without copying
 RFlow into it. Check each client separately.
 
@@ -136,7 +136,7 @@ python -B .agents/scripts/install_skills.py --dry-run
 python -B .agents/scripts/install_skills.py
 ```
 
-This registers all 22 skills under `~/.copilot/skills/`, the personal directory
+This registers all 23 skills under `~/.copilot/skills/`, the personal directory
 used by [GitHub Copilot](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills)
 and [VS Code](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference).
 Each entry points back to the checkout. Allow the client to read it. Rerun

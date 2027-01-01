@@ -1,5 +1,11 @@
 # RFlow changes
 
+## RFlow plugin 1.3.0
+
+- Ask `rguide` for help choosing a skill or take one of five [guided lessons](docs/getting-started/guide.md).
+- After setup, choose a tour, a real task, the [cheat sheet](.agents/skills/rguide/cheat-sheet.md) or skip.
+- Opt into tips and Windows lesson bookmarks separately. Both distribution methods include the printable skill map and all 23 skills.
+
 ## RFlow plugin 1.2.0
 
 - Added a [Windows offline ZIP](docs/getting-started/installation.md#offline-installation-on-windows) with install and uninstall scripts, Python packages and a quick guide.

@@ -6,6 +6,8 @@ argument-hint: "[menu | show [category] | explain <flag or invocation> | set <ke
 
 # Configure RFlow
 
+For optional tips in user-facing chat only, follow `_rflow_shared/learning.md`.
+
 For a bare invocation or exact `menu` request use the interactive settings
 browser in `_rflow_shared/settings_menu.md`. Prefer the host's native picker
 when available. Keep direct requests and read-only operations separate.

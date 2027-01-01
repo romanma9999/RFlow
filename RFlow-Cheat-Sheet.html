@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RFlow | Skill cheat sheet</title>
+<style>
+*{box-sizing:border-box}body{background:#e9f0ef;color:#163447;font:15px/1.4 "Segoe UI",Arial,sans-serif;margin:0}
+main{background:white;max-width:990px;margin:24px auto;padding:32px 44px;box-shadow:0 6px 20px #19364718}
+h1{font-size:2em;letter-spacing:-.04em;margin:0}p{margin:.4em 0}
+h2{color:#11665e;font-size:1.1em;letter-spacing:.03em;margin:1em 0 .3em}
+p:nth-of-type(2){background:#15374b;color:white;border-radius:5px;padding:.75em;text-align:center;word-spacing:.28em}
+p:last-child{border-left:4px solid #d88931;padding:.5em .8em;background:#fff7ed;margin-top:1em}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:.94em}
+th{background:#e7f3ef;color:#23514c;font-size:.9em}
+td,th{padding:.32em .65em;border-bottom:1px solid #cedbdc}
+td:first-child{width:27%}td:nth-child(2){width:44%}
+code{font:600 .92em Consolas,"Liberation Mono",monospace;color:#144c86}
+@media screen and (max-width:740px){
+main{margin:0;padding:18px}table,tbody,tr,td{display:block}thead{display:none}
+td:first-child,td:nth-child(2){width:auto}td{border:0;padding:2px 0}tr{padding:.4em 0;border-bottom:1px solid #cedbdc}
+td:first-child{font-weight:600}td:last-child{color:#476170}}
+@page{margin:11mm}
+@media print{body{background:white;font-size:10pt;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+main{max-width:none;padding:0;margin:0;box-shadow:none}td,th{padding:.24em .45em}h2{margin-top:.7em}
+p:nth-of-type(2){color:#15374b;background:#e7f3ef}tr{break-inside:avoid}}
+</style>
+</head>
+<body><main><h1>RFlow at a glance</h1>
+<p><strong>Start in Copilot Chat.</strong> Send one message at a time. Skip stages that add no value.</p>
+<p><strong>Define → Clarify → Refine → Finalize → Plan → Execute → Verify</strong></p>
+<h2>01 · Essentials</h2>
+<table>
+<thead>
+<tr>
+<th>I want to…</th>
+<th>Send in chat</th>
+<th>What I get</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Learn by doing</td>
+<td><code>rguide intro</code></td>
+<td>Ten minutes of practice</td>
+</tr>
+<tr>
+<td>Describe a change</td>
+<td><code>rcreate Reject blank names.</code></td>
+<td>A draft to review</td>
+</tr>
+<tr>
+<td>Resolve a gap</td>
+<td><code>rclarify Include spaces too.</code></td>
+<td>A corrected draft</td>
+</tr>
+<tr>
+<td>Look for omissions</td>
+<td><code>rrefine --no-auto</code></td>
+<td>Suggestions only</td>
+</tr>
+<tr>
+<td>Finish in chat</td>
+<td><code>rfinalize --no-exec --no-plan --no-save</code></td>
+<td>A prompt if ready</td>
+</tr>
+</tbody>
+</table>
+<h2>02 · Development</h2>
+<table>
+<thead>
+<tr>
+<th>I want to…</th>
+<th>Choose</th>
+<th>What I need</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Save a prompt</td>
+<td><code>rsavefinal</code></td>
+<td>Finalized task in context</td>
+</tr>
+<tr>
+<td>Preview the route</td>
+<td><code>rplan --dry-run --no-exec</code></td>
+<td>Finalized task</td>
+</tr>
+<tr>
+<td>Implement a bounded change</td>
+<td><code>rexec</code></td>
+<td>Authorized finalized source</td>
+</tr>
+<tr>
+<td>Run a coordinated plan</td>
+<td><code>rexecplan</code></td>
+<td>Prepared plan and approval</td>
+</tr>
+<tr>
+<td>Check an exact candidate</td>
+<td><code>rverify</code></td>
+<td>Independent review assignment</td>
+</tr>
+</tbody>
+</table>
+<h2>03 · Engineering</h2>
+<table>
+<thead>
+<tr>
+<th>I want to…</th>
+<th>Choose</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Set up or check a project</td>
+<td><code>rinitrepo</code> · <code>rinitrepo doctor</code></td>
+<td>Configure or inspect</td>
+</tr>
+<tr>
+<td>Adjust preferences</td>
+<td><code>rconfigrepo</code></td>
+<td>Review personal and shared settings</td>
+</tr>
+<tr>
+<td>Discuss engineering rules</td>
+<td><code>rinitproject</code></td>
+<td>Draft decisions</td>
+</tr>
+<tr>
+<td>Inspect work</td>
+<td><code>rreview</code> · <code>rstate project</code></td>
+<td>Findings or status</td>
+</tr>
+<tr>
+<td>Simplify existing code</td>
+<td><code>rsimplify</code></td>
+<td>Edit an approved scope</td>
+</tr>
+</tbody>
+</table>
+<h2>04 · Advanced</h2>
+<table>
+<thead>
+<tr>
+<th>I want to…</th>
+<th>Choose</th>
+<th>When it fits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coordinate separate plans</td>
+<td><code>rcreatebatch</code> → <code>rexecbatch</code></td>
+<td>Proven independence</td>
+</tr>
+<tr>
+<td>Work from managed specs</td>
+<td><code>rplanspecs</code> → <code>rexecspecs</code></td>
+<td>Approved sources and stages</td>
+</tr>
+<tr>
+<td>Run benchmark trials</td>
+<td><code>rbench</code></td>
+<td>Authorized trials can incur costs</td>
+</tr>
+<tr>
+<td>Work with JSON</td>
+<td><code>reditjson</code></td>
+<td>Controlled file operations</td>
+</tr>
+<tr>
+<td>Check a deliverable</td>
+<td><code>file-delivery-guard</code></td>
+<td>Confirm the file exists</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Unsure?</strong> Ask <code>rguide Which skill fits my task?</code> · Enable tips with <code>rguide learning on</code>.</p>
+</main></body>
+</html>

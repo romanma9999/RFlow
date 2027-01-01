@@ -8,7 +8,7 @@
 
 **Windows** · [Install through the marketplace](getting-started/installation.md#windows-copilot-plugin) · [Install offline](getting-started/installation.md#offline-installation-on-windows)
 
-**New here?** Start with a [read-only walkthrough](getting-started/quickstart.md). For a team adopting RFlow, follow [your first project](getting-started/first-project.md).
+**New here?** Send `rguide intro` for a [guided lesson](getting-started/guide.md) or open the [skill cheat sheet](../.agents/skills/rguide/cheat-sheet.md). For a team adopting RFlow, follow [your first project](getting-started/first-project.md).
 
 ## Work on a project
 

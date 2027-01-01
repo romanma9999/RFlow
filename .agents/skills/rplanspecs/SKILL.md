@@ -12,6 +12,8 @@ Only a current project draft can proceed to `rfinalize --spec` for owner review.
 
 # Plan managed features
 
+For optional tips in user-facing chat only, follow `_rflow_shared/learning.md`.
+
 Apply Command Token Invocation and `_rflow_shared/portable.md`. Require
 features.specifications. Load the shared FlowSpec role prelude,
 `_rflow_shared/flowspec_contract.md`, `_rflow_shared/library_contract.md`,

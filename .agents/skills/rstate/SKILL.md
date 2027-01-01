@@ -6,6 +6,8 @@ argument-hint: "validate|summarize|resume-point <run.json> | specs <feature-id> 
 
 # Read-Only Execution State
 
+For optional tips in user-facing chat only, follow `_rflow_shared/learning.md`.
+
 For exactly `rstate project` in either mode use **Readiness status** in
 `_rflow_shared/project_definition_contract.md`. Run the read-only
 `project_definition.py status` procedure there, or its manual pure equivalent.

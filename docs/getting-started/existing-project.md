@@ -31,7 +31,13 @@ project changes and confirm when ready.
 
 Each project keeps its own settings, saved prompts and specifications.
 
-## 4. Try a skill
+## 4. Choose how to start
+
+After setup you can take a ten-minute tour, prepare your first real task,
+see the essential commands or skip the introduction. Start it later with
+`rguide intro`. [Learn in chat](guide.md) · [Skill map](../../.agents/skills/rguide/cheat-sheet.md)
+
+## 5. Try a skill
 
 Send these messages separately. The first checks setup. The second drafts
 a task for you to review without changing your code.

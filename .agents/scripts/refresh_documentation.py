@@ -26,6 +26,8 @@ SHARED = ROOT / ".agents/skills/_rflow_shared"
 # Editorial notes only. Syntax, field names, choices and defaults come from their owners.
 # Each entry covers the input, observable effect, example and next step on a blocker.
 NOTES = {
+    "rguide": ("A goal or a question", "Learn in chat. Only explicit personal choices enable tips or progress.",
+               "intro", "Try rguide task or ask which skill to use."),
     "rinitrepo": ("A trusted project root", "Review setup files and host selection before writing.",
                   "doctor", "Check missing dependencies and host access, then use rconfigrepo."),
     "rconfigrepo": ("A checkout with valid policy", "Inspect or change settings. Review scope before saving.",
